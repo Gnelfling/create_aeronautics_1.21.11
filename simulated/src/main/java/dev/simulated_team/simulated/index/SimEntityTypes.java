@@ -1,7 +1,7 @@
 package dev.simulated_team.simulated.index;
 
-import com.tterrag.registrate.builders.EntityBuilder;
-import com.tterrag.registrate.util.entry.EntityEntry;
+import dev.aeronautics_port.internal.registrate.builders.EntityBuilder;
+import dev.aeronautics_port.internal.registrate.util.entry.EntityEntry;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.entities.diagram.DiagramEntity;
 import dev.simulated_team.simulated.content.entities.diagram.DiagramEntityRenderer;

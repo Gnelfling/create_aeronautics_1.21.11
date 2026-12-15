@@ -1,7 +1,7 @@
 package dev.simulated_team.simulated.compat.create;
 
-import com.tterrag.registrate.AbstractRegistrate;
-import com.tterrag.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.AbstractRegistrate;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
 import com.zurrtum.create.client.catnip.lang.FontHelper;
 import com.zurrtum.create.client.foundation.item.ItemDescription;
 import com.zurrtum.create.client.foundation.item.KineticStats;

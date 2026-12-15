@@ -31,6 +31,11 @@ def productionMods = providers.gradleProperty("splitBundle").isPresent()
         ? files(rootProject.file("dist/aeronautics-unofficial-${project.version}.jar"),
                 rootProject.file("local/aeronautics-local-${project.version}.jar"))
         : productionBundle
+// This profile consumes the installer output byte for byte, with no local bundle.
+if (providers.gradleProperty("releaseProfile").isPresent()) {
+    productionMods = rootProject.fileTree('build/release/installed/mods') { include '*.jar' }
+    configurations.productionRuntimeMods.dependencies.clear()
+}
 def smokeTimeout = java.time.Duration.ofMinutes(5)
 def productionSmokeJvmArgs = [
         '-Daeronautics.productionSmokeTest=true',
@@ -144,7 +149,7 @@ test { useJUnitPlatform() }
 
 // Remap only the test entrypoint. No test code or fixtures are injected into the shipped mod.
 def probeClasses = tasks.register('probeClassesJar', Jar) {
-    from(sourceSets.gametest.output.classesDirs) { include 'dev/eriksonn/aeronautics/probe/**' }
+    from(sourceSets.gametest.output.classesDirs) { include 'dev/eriksonn/aeronautics/probe/**', 'com/tterrag/registrate/util/nullness/NonNullSupplier.class' }
     from('src/probe')
     archiveClassifier = 'probe-dev'
     destinationDirectory = layout.buildDirectory.dir('probe')

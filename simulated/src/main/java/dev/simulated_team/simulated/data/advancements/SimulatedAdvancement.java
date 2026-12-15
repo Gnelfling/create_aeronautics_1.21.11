@@ -1,6 +1,6 @@
 package dev.simulated_team.simulated.data.advancements;
 
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.ItemProviderEntry;
 import dev.simulated_team.simulated.util.SimColors;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;

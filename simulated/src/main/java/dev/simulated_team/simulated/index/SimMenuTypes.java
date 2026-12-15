@@ -1,9 +1,9 @@
 package dev.simulated_team.simulated.index;
 
-import com.tterrag.registrate.builders.MenuBuilder.ForgeMenuFactory;
-import com.tterrag.registrate.builders.MenuBuilder.ScreenFactory;
-import com.tterrag.registrate.util.entry.MenuEntry;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.builders.MenuBuilder.ForgeMenuFactory;
+import dev.aeronautics_port.internal.registrate.builders.MenuBuilder.ScreenFactory;
+import dev.aeronautics_port.internal.registrate.util.entry.MenuEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullSupplier;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.blocks.redstone.linked_typewriter.screen.LinkedTypewriterMenuCommon;
 import dev.simulated_team.simulated.content.blocks.redstone.linked_typewriter.screen.LinkedTypewriterMenuData;

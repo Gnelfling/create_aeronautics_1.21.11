@@ -1,7 +1,7 @@
 package dev.simulated_team.simulated.content.blocks.directional_gearshift;
 
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
 import dev.simulated_team.simulated.Simulated;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;

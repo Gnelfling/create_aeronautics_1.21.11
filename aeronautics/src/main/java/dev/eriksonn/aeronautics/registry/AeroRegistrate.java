@@ -1,8 +1,8 @@
 package dev.eriksonn.aeronautics.registry;
 
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullSupplier;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.lifting_gas.LiftingGasType;
 import dev.eriksonn.aeronautics.index.AeroRegistries;
 import net.minecraft.resources.Identifier;

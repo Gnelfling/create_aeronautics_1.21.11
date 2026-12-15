@@ -3,7 +3,7 @@ package dev.simulated_team.simulated.content.blocks.nameplate;
 import com.zurrtum.create.api.behaviour.display.DisplayTarget;
 import com.zurrtum.create.content.redstone.displayLink.DisplayLinkContext;
 import com.zurrtum.create.content.redstone.displayLink.target.DisplayTargetStats;
-import com.tterrag.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.api.ConditionalDisplayTarget;
 import dev.simulated_team.simulated.data.SimLang;

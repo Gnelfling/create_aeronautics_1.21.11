@@ -1,6 +1,6 @@
 package dev.eriksonn.aeronautics.fabric;
 
-import com.tterrag.registrate.util.entry.FluidEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.FluidEntry;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.api.levitite_blend_crystallization.LevititeBlendDummyInterface;
 import dev.eriksonn.aeronautics.fabric.content.fluid.LevititeBlendFlowing;

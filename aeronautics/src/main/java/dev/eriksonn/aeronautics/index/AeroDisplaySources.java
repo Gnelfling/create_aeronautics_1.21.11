@@ -1,8 +1,8 @@
 package dev.eriksonn.aeronautics.index;
 
 import com.zurrtum.create.api.behaviour.display.DisplaySource;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullSupplier;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.content.display_sources.GasDisplaySource;
 

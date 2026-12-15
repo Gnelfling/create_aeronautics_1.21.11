@@ -2,12 +2,12 @@ package dev.simulated_team.simulated.data;
 
 import com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.zurrtum.create.content.redstone.DirectedDirectionalBlock;
-import com.tterrag.registrate.builders.ItemBuilder;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.providers.RegistrateItemModelProvider;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
-import com.tterrag.registrate.util.nullness.NonNullFunction;
+import dev.aeronautics_port.internal.registrate.builders.ItemBuilder;
+import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateItemModelProvider;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullBiConsumer;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullFunction;
 import dev.simulated_team.simulated.content.blocks.redstone.redstone_inductor.RedstoneInductorBlock;
 import dev.simulated_team.simulated.content.blocks.symmetric_sail.SymmetricSailBlock;
 import dev.simulated_team.simulated.content.blocks.util.AbstractDirectionalAxisBlock;

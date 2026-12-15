@@ -2,9 +2,9 @@ package dev.eriksonn.aeronautics.index;
 
 import com.zurrtum.create.AllItems;
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
-import com.tterrag.registrate.util.entry.ItemEntry;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateRecipeProvider;
+import dev.aeronautics_port.internal.registrate.util.entry.ItemEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullUnaryOperator;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.content.components.Levitating;
 import dev.eriksonn.aeronautics.content.items.AviatorsGogglesItem;

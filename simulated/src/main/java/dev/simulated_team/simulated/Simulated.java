@@ -1,8 +1,7 @@
 package dev.simulated_team.simulated;
 
 import com.mojang.logging.LogUtils;
-import com.tterrag.registrate.providers.ProviderType;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.ryanhcode.sable.platform.SableEventPlatform;
 import dev.simulated_team.simulated.data.SimLang;
 import dev.simulated_team.simulated.events.SimulatedCommonEvents;
@@ -20,8 +19,10 @@ public final class Simulated {
     public static final String MOD_NAME = "Create Simulated";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final NonNullSupplier<SimulatedRegistrate> REGISTRATE = NonNullSupplier.lazy(() ->
-            (SimulatedRegistrate) new SimulatedRegistrate(path("simulated"), MOD_ID).defaultCreativeTab((ResourceKey)null));
+    private static final class RegistrateHolder {
+        static final SimulatedRegistrate INSTANCE =
+            (SimulatedRegistrate) new SimulatedRegistrate(path("simulated"), MOD_ID).defaultCreativeTab((ResourceKey)null);
+    }
 
     public static void init() {
         SimEntityDataSerializers.register();
@@ -51,7 +52,7 @@ public final class Simulated {
     }
 
     public static SimulatedRegistrate getRegistrate() {
-        return REGISTRATE.get();
+        return RegistrateHolder.INSTANCE;
     }
 
     public static Identifier path(final String path) {

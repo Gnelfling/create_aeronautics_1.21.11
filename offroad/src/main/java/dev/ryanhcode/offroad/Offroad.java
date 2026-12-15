@@ -1,8 +1,7 @@
 package dev.ryanhcode.offroad;
 
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
-import com.tterrag.registrate.providers.ProviderType;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.ryanhcode.offroad.data.OffroadLang;
 import dev.ryanhcode.offroad.events.OffroadCommonEvents;
 import dev.ryanhcode.offroad.index.*;
@@ -18,8 +17,10 @@ public class Offroad {
 	public static final String MOD_ID = "offroad";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	private static final NonNullSupplier<SimulatedRegistrate> REGISTRATE = NonNullSupplier.lazy(() ->
-			(SimulatedRegistrate) new SimulatedRegistrate(Offroad.path(MOD_ID), MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
+	private static final class RegistrateHolder {
+	    static final SimulatedRegistrate INSTANCE =
+			(SimulatedRegistrate) new SimulatedRegistrate(Offroad.path(MOD_ID), MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+	}
 
 	public static void init() {
 		getRegistrate().addDataGenerator(ProviderType.LANG, OffroadLang::registrateLang);
@@ -42,7 +43,7 @@ public class Offroad {
 	}
 
 	public static SimulatedRegistrate getRegistrate() {
-		return REGISTRATE.get();
+		return RegistrateHolder.INSTANCE;
 	}
 
 	public static Identifier path(final String path) {

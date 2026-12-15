@@ -4,7 +4,7 @@ import com.zurrtum.create.client.content.kinetics.base.OrientedRotatingVisual;
 import com.zurrtum.create.client.content.kinetics.base.SingleAxisRotatingVisual;
 import com.zurrtum.create.client.content.kinetics.transmission.SplitShaftVisual;
 import dev.simulated_team.simulated.compat.create.SmartBlockEntityRenderer;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.BlockEntityEntry;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.blocks.altitude_sensor.AltitudeSensorBlockEntity;
 import dev.simulated_team.simulated.content.blocks.altitude_sensor.AltitudeSensorRenderer;

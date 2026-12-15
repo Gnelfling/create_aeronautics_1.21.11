@@ -21,7 +21,7 @@ loom {
 def unpackPortingLibCompat = tasks.register('unpackPortingLibCompat', Sync) {
     def classReplacements = [
             'net/minecraft/client/renderer/block/model/ItemTransform':
-                    'com/tterrag/registrate/providers/RegistrateItemTransform',
+                    'dev/aeronautics_port/internal/registrate/providers/RegistrateItemTransform',
             'net/minecraft/class_2753': 'net/minecraft/world/level/block/state/properties/EnumProperty',
             'method_11898': 'getPossibleValues',
             'field_12481': 'HORIZONTAL_FACING',
@@ -181,4 +181,19 @@ tasks.named('jar', Jar) {
             throw new GradleException("Missing generated mixin refmap: ${refmap}")
         }
     }
+}
+
+// Compile the pinned Registrate fork and its Create adapters in isolation. An unrelated
+// mod may export the same original classes with a different NonNullSupplier ABI.
+def vendorRoot = file('src/main/java/com').toPath()
+def privateRegistrate = tasks.register('privateRegistrate', Sync) {
+    from('src/main/java') { include 'com/**/*.java' }
+    into layout.buildDirectory.dir('generated/privateRegistrate')
+    filteringCharset = 'UTF-8'
+    filter { String line -> line.replace('com.tterrag.registrate', 'dev.aeronautics_port.internal.registrate') }
+    eachFile { f -> f.path = f.path.replace('com/tterrag/registrate/', 'dev/aeronautics_port/internal/registrate/') }
+}
+sourceSets.main.java {
+    exclude { file -> file.file.toPath().startsWith(vendorRoot) }
+    srcDir privateRegistrate
 }

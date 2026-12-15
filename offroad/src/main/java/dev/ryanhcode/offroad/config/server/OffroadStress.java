@@ -2,8 +2,8 @@ package dev.ryanhcode.offroad.config.server;
 
 import com.zurrtum.create.infrastructure.config.CStress;
 import com.zurrtum.create.catnip.config.Builder;
-import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import dev.aeronautics_port.internal.registrate.builders.BlockBuilder;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullUnaryOperator;
 import dev.ryanhcode.offroad.Offroad;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;

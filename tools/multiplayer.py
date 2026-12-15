@@ -18,6 +18,7 @@ def main():
     if not os.environ.get("DISPLAY"):
         raise RuntimeError("Use a Linux desktop or xvfb-run -a")
     subprocess.run([str(ROOT / "gradlew"), "--console=plain", "-PvanillaClientGameTest=true",
+                    *(["-PreleaseProfile"] if os.environ.get("AERO_RELEASE") else []),
                     ":aeronautics:prepareMultiplayerTest"], cwd=ROOT, check=True)
     launch = json.loads((BASE / "launch.json").read_text())
     if launch["minecraft"] != "1.21.11":

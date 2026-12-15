@@ -2,7 +2,7 @@ package dev.ryanhcode.offroad.index;
 
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
 import dev.simulated_team.simulated.service.SimInventoryService;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.BlockEntityEntry;
 import dev.ryanhcode.offroad.Offroad;
 import dev.ryanhcode.offroad.content.blocks.borehead_bearing.BoreheadBearingBlockEntity;
 import dev.ryanhcode.offroad.content.blocks.borehead_bearing.BoreheadBearingRenderer;

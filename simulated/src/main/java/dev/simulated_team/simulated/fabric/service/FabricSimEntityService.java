@@ -1,6 +1,6 @@
 package dev.simulated_team.simulated.fabric.service;
 
-import com.tterrag.registrate.builders.EntityBuilder;
+import dev.aeronautics_port.internal.registrate.builders.EntityBuilder;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.index.SimEntityTypes;
 import dev.simulated_team.simulated.service.SimEntityService;

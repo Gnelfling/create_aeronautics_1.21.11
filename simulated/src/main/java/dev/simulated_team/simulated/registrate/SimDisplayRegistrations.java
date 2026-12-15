@@ -1,8 +1,8 @@
 package dev.simulated_team.simulated.registrate;
 
-import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import dev.aeronautics_port.internal.registrate.builders.BlockBuilder;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullUnaryOperator;
 import com.zurrtum.create.api.behaviour.display.DisplaySource;
 import com.zurrtum.create.api.behaviour.display.DisplayTarget;
 import net.minecraft.world.level.block.Block;

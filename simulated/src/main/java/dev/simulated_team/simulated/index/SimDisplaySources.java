@@ -2,8 +2,8 @@ package dev.simulated_team.simulated.index;
 
 import com.zurrtum.create.api.behaviour.display.DisplaySource;
 import com.zurrtum.create.content.redstone.displayLink.source.ItemThroughputDisplaySource;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullSupplier;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.display_sources.*;
 

@@ -1,6 +1,6 @@
 package dev.eriksonn.aeronautics.index;
 
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.ItemProviderEntry;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.content.ponder.scenes.*;
 import com.zurrtum.create.client.ponder.api.registration.PonderSceneRegistrationHelper;

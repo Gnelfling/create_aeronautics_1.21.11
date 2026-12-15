@@ -11,7 +11,7 @@ import dev.simulated_team.simulated.ponder.SmoothMovementUtils;
 import dev.simulated_team.simulated.ponder.instructions.ChaseAABBWithLinkInstruction;
 import dev.simulated_team.simulated.ponder.instructions.CustomAnimateWorldSectionInstruction;
 import dev.simulated_team.simulated.ponder.instructions.PullTheAssemblerKronkInstruction;
-import com.tterrag.registrate.util.entry.BlockEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.BlockEntry;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.envelope.EnvelopeEncasedShaftBlock;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.hot_air_burner.HotAirBurnerBlock;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.steam_vent.SteamVentBlock;

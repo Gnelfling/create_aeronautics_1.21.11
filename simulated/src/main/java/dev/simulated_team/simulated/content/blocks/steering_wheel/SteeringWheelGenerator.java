@@ -2,8 +2,8 @@ package dev.simulated_team.simulated.content.blocks.steering_wheel;
 
 import com.zurrtum.create.content.redstone.thresholdSwitch.ThresholdSwitchBlock;
 import com.zurrtum.create.foundation.data.SpecialBlockStateGen;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
 import dev.simulated_team.simulated.Simulated;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;

@@ -1,8 +1,8 @@
 package dev.ryanhcode.offroad.data;
 
 import com.zurrtum.create.foundation.data.TagGen;
-import com.tterrag.registrate.providers.ProviderType;
-import com.tterrag.registrate.providers.RegistrateTagsProvider;
+import dev.aeronautics_port.internal.registrate.providers.ProviderType;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateTagsProvider;
 import dev.ryanhcode.offroad.Offroad;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;

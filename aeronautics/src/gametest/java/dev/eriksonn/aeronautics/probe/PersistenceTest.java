@@ -33,6 +33,8 @@ public final class PersistenceTest implements ModInitializer {
     private boolean reload;
 
     @Override public void onInitialize() {
+        var collision = com.tterrag.registrate.util.nullness.NonNullSupplier.fixture();
+        LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_COLLISION_FIXTURE {}", collision);
         if (System.getProperty("aeronautics.disposable") == null || System.getProperty("aeronautics.multiplayer") != null) return;
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             try {

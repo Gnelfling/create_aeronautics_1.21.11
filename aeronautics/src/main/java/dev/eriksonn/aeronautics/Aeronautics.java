@@ -1,7 +1,6 @@
 package dev.eriksonn.aeronautics;
 
-import com.tterrag.registrate.providers.ProviderType;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.eriksonn.aeronautics.data.AeroLang;
 import dev.eriksonn.aeronautics.events.AeronauticsCommonEvents;
 import dev.eriksonn.aeronautics.index.*;
@@ -18,8 +17,10 @@ public class Aeronautics {
 	public static final String MOD_ID = "aeronautics";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	private static final NonNullSupplier<AeroRegistrate> REGISTRATE = NonNullSupplier.lazy(() ->
-			(AeroRegistrate) new AeroRegistrate(Aeronautics.path("aeronautics"), MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null));
+	private static final class RegistrateHolder {
+	    static final AeroRegistrate INSTANCE =
+			(AeroRegistrate) new AeroRegistrate(Aeronautics.path("aeronautics"), MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+	}
 
 	public static void init() {
 		getRegistrate().addDataGenerator(ProviderType.LANG, AeroLang::registrateLang);
@@ -46,7 +47,7 @@ public class Aeronautics {
 	}
 
 	public static AeroRegistrate getRegistrate() {
-		return REGISTRATE.get();
+		return RegistrateHolder.INSTANCE;
 	}
 
 	public static Identifier path(final String path) {

@@ -1,6 +1,6 @@
 package dev.eriksonn.aeronautics.index;
 
-import com.tterrag.registrate.util.entry.RegistryEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.lifting_gas.DefaultLiftingGas;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.lifting_gas.LiftingGasType;

@@ -1,8 +1,8 @@
 package dev.simulated_team.simulated.config.server.blocks;
 
 import com.zurrtum.create.infrastructure.config.CStress;
-import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+import dev.aeronautics_port.internal.registrate.builders.BlockBuilder;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullUnaryOperator;
 import dev.simulated_team.simulated.Simulated;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;

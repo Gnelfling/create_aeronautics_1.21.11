@@ -1,6 +1,6 @@
 package dev.eriksonn.aeronautics.fabric.content.fluid;
 
-import com.tterrag.registrate.fabric.SimpleFlowableFluid;
+import dev.aeronautics_port.internal.registrate.fabric.SimpleFlowableFluid;
 import dev.eriksonn.aeronautics.api.levitite_blend_crystallization.LevititeBlendDummyInterface;
 import dev.eriksonn.aeronautics.fabric.FabricAeroFluids;
 import net.minecraft.core.BlockPos;

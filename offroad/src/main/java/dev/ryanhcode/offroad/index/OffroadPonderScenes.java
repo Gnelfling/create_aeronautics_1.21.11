@@ -1,6 +1,6 @@
 package dev.ryanhcode.offroad.index;
 
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.ItemProviderEntry;
 import dev.ryanhcode.offroad.Offroad;
 import dev.ryanhcode.offroad.content.ponder.scenes.BoreheadBearingScenes;
 import com.zurrtum.create.client.ponder.api.registration.PonderSceneRegistrationHelper;

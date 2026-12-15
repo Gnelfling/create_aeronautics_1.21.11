@@ -3,7 +3,7 @@ package dev.eriksonn.aeronautics.index;
 import com.zurrtum.create.client.content.contraptions.render.ContraptionEntityRenderer;
 import com.zurrtum.create.client.content.contraptions.render.ContraptionVisual;
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
-import com.tterrag.registrate.util.entry.EntityEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.EntityEntry;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.gust.GustEntity;
 import dev.eriksonn.aeronautics.content.blocks.propeller.bearing.contraption.PropellerBearingContraptionEntity;

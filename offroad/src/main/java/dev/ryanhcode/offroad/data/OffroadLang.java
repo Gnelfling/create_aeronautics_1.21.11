@@ -3,7 +3,7 @@ package dev.ryanhcode.offroad.data;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.zurrtum.create.foundation.utility.FilesHelper;
-import com.tterrag.registrate.providers.RegistrateLangProvider;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateLangProvider;
 import dev.ryanhcode.offroad.Offroad;
 import dev.ryanhcode.offroad.index.OffroadAdvancements;
 import dev.ryanhcode.offroad.index.OffroadSoundEvents;

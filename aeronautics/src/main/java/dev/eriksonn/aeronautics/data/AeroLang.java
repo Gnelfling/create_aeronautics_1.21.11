@@ -3,7 +3,7 @@ package dev.eriksonn.aeronautics.data;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.zurrtum.create.foundation.utility.FilesHelper;
-import com.tterrag.registrate.providers.RegistrateLangProvider;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateLangProvider;
 import dev.eriksonn.aeronautics.Aeronautics;
 import dev.eriksonn.aeronautics.index.AeroAdvancements;
 import dev.eriksonn.aeronautics.index.AeroSoundEvents;

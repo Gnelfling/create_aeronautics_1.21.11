@@ -4,7 +4,7 @@ package dev.simulated_team.simulated.data;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.zurrtum.create.foundation.utility.FilesHelper;
-import com.tterrag.registrate.providers.RegistrateLangProvider;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateLangProvider;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.data.advancements.SimAdvancements;
 import dev.simulated_team.simulated.index.SimSoundEvents;

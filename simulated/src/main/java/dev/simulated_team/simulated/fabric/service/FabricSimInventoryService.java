@@ -1,6 +1,6 @@
 package dev.simulated_team.simulated.fabric.service;
 
-import com.tterrag.registrate.util.nullness.NonNullConsumer;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullConsumer;
 import com.zurrtum.create.content.contraptions.MountedStorageManager;
 import dev.simulated_team.simulated.fabric.transfer.FabricInventoryLoaderWrapper;
 import dev.simulated_team.simulated.fabric.transfer.SingleBatteryStorage;

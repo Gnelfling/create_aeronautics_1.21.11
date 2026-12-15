@@ -1,8 +1,8 @@
 package dev.simulated_team.simulated.fabric.data;
 
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
+import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
+import dev.aeronautics_port.internal.registrate.util.nullness.NonNullBiConsumer;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.blocks.auger_shaft.AugerShaftBlock;
 import io.github.fabricators_of_create.porting_lib.models.generators.ConfiguredModel;

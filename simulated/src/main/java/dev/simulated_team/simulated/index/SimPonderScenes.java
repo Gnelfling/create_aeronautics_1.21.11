@@ -1,7 +1,7 @@
 package dev.simulated_team.simulated.index;
 
 import com.zurrtum.create.AllBlocks;
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import dev.aeronautics_port.internal.registrate.util.entry.ItemProviderEntry;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.data.SimBlockStateGen;
 import dev.simulated_team.simulated.ponder.new_ponder_tooltip.NewPonderTooltipManager;
