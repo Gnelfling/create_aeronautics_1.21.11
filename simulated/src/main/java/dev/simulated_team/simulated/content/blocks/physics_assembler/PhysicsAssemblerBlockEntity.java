@@ -285,6 +285,9 @@ public class PhysicsAssemblerBlockEntity extends SmartBlockEntity implements IDi
     }
 
     public void assembleOrDisassemble() {
+        // Two operators may release the same lever in a single server tick.
+        // Never replace an in-flight constraint or operate on a detached BE.
+        if (!(getLevel() instanceof ServerLevel) || isRemoved() || disassembling) return;
         final SubLevel subLevel = Sable.HELPER.getContaining(this);
 
         final Level level = this.getLevel();

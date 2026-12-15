@@ -9,10 +9,7 @@
   "client": [
     "GameRendererAccessor",
     "LevelRendererAccessor",
-    "SkullRenderProbe",
-    "PlungerLauncherItemModelProbe",
-    "PlungerRopeRenderProbe",
-    "PlungerWorldProjectionProbe"
+    "SkullRenderProbe"
   ],
   "injectors": {
     "defaultRequire": 1

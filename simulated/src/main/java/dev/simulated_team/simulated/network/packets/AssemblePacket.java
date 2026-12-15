@@ -1,5 +1,6 @@
 package dev.simulated_team.simulated.network.packets;
 
+import dev.ryanhcode.sable.Sable;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.blocks.physics_assembler.PhysicsAssemblerBlockEntity;
 import dev.simulated_team.simulated.index.SimStats;
@@ -24,7 +25,20 @@ public record AssemblePacket(BlockPos pos) implements CustomPacketPayload {
     }
 
     public void handle(final ServerPacketContext context) {
-        final ServerLevel level = (ServerLevel) context.player().level();
+        final var player = context.player();
+        final ServerLevel level = (ServerLevel) player.level();
+        // Do not load a chunk or inspect its inventory on a remote client's request.
+        if (!player.isAlive() || player.isSpectator() || !player.mayBuild()
+                || !level.hasChunkAt(pos) || !player.isWithinBlockInteractionRange(pos, 2.0)) {
+            return;
+        }
+        // Sable translates the reach check above. Check spawn protection and
+        // the world border against the physical location, not the storage plot.
+        final var body = Sable.HELPER.getContaining(level, pos);
+        if (body != null && body.isRemoved()) return;
+        final BlockPos worldPos = body == null ? pos
+                : BlockPos.containing(body.logicalPose().transformPosition(pos.getCenter()));
+        if (!level.mayInteract(player, worldPos)) return;
 
         final BlockEntity blockEntity = level.getBlockEntity(this.pos);
 
