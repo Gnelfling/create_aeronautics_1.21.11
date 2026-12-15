@@ -186,6 +186,8 @@ tasks.named('runGameTest').configure {
 }
 
 tasks.named('runClientGameTest').configure {
+    timeout = java.time.Duration.ofMinutes(10)
+    maxHeapSize = '3G'
     // Sable has its own packet pipeline integration, which can make Fabric's
     // optional in-flight packet counter lose synchronization between worlds.
     jvmArgs '-Dfabric.client.gametest.disableNetworkSynchronizer=true'

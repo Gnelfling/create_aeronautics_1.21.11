@@ -64,6 +64,9 @@ public final class ClientBeltGameTest implements FabricClientGameTest {
     public void runTest(final ClientGameTestContext context) {
         final Properties dedicatedProperties = new Properties();
         dedicatedProperties.setProperty("online-mode", "false");
+        dedicatedProperties.setProperty("server-ip", "127.0.0.1");
+        dedicatedProperties.setProperty("view-distance", "4");
+        dedicatedProperties.setProperty("simulation-distance", "4");
         dedicatedProperties.setProperty("server-port", Integer.toString(findAvailablePort()));
         try (TestDedicatedServerContext dedicated =
                      context.worldBuilder().createServer(dedicatedProperties);
@@ -77,7 +80,7 @@ public final class ClientBeltGameTest implements FabricClientGameTest {
     }
 
     private static int findAvailablePort() {
-        try (ServerSocket socket = new ServerSocket(0)) {
+        try (ServerSocket socket = new ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress())) {
             return socket.getLocalPort();
         } catch (IOException exception) {
             throw new AssertionError("Could not reserve a port for the dedicated multiplayer belt test", exception);
