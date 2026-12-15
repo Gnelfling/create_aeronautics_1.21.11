@@ -53,5 +53,26 @@ public final class Rapier3D {
                 dispose(scene);
             }
         }
+        // Diagnostic only. Compare identical integration steps at different world origins.
+        // No Minecraft ticks, terrain, networking or wheel code participates in this sweep.
+        for (double origin : new double[]{0, 1024, 30_000, 100_000, 300_000, 600_000, 1_200_000}) {
+            long scene = initialize(0, 0, 10, 0);
+            try {
+                double[] pose = {0, 10, origin, 0, 0, 0, 1};
+                createBox(scene, 1, 2, .5, .5, .5, pose);
+                for (int i = 0; i < 9; i++) {
+                    tick(scene, .05);
+                    for (int j = 0; j < 4; j++) step(scene, .0125);
+                }
+                getPose(scene, 1, pose);
+                double dz = pose[2] - origin;
+                System.out.println("Rapier origin=" + origin + " nine-tick dz=" + dz);
+                if (!Double.isFinite(dz) || (origin <= 1024 && Math.abs(dz - 1.0125) > .05))
+                    throw new AssertionError(Arrays.toString(pose));
+                removeBox(scene, 1);
+            } finally {
+                dispose(scene);
+            }
+        }
     }
 }

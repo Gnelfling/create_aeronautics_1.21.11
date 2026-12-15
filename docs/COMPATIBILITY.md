@@ -38,3 +38,16 @@ The historical port supplies Fabric entrypoints, lifecycle events, registry shim
 The shared slot codec uses ItemStack.CODEC and HolderLookup.Provider with NbtOps. Transfer checks compare components and respect simulation, slot bounds and stack limits. The assembly receiver checks player state, loaded chunks, Sable-aware reach and permissions at the projected position. Other payloads have not received a full abuse or desynchronization audit.
 
 Inherited exclusions remain visible in gradle/fabric-module.gradle and the pinned sable/build.gradle. They include alternate renderer hooks, debug visuals, optional compatibility and UDP paths. The local tests use ordinary Fabric networking and vanilla rendering. Inspect [the final report](FINAL_REPORT.md) before evaluating the port on a world copy.
+
+## Large world coordinates
+
+The supplied Linux x86-64 Rapier library loses small movements at large coordinates. Run `./gradlew -PvanillaClientGameTest=true testRapier` to reproduce the native measurement. The launch harness creates a free box with constant acceleration of 10 blocks/s² along Z in a separate scene for each origin. It integrates nine 50 ms ticks with four steps each and reports the displacement. Only the short-range cases are assertions. Read the [measurements](validation/run-24.txt) for the long-range diagnostics.
+
+| Starting Z | Measured travel in blocks |
+|---|---|
+| 0 and 1,024 | 1.01953125 |
+| 30,000 | 1.01171875 |
+| 100,000 | 1.0 |
+| 300,000, 600,000 and 1,200,000 | 0.0 |
+
+The native test involves no vehicles or Minecraft networking. The [world test](validation/run-23.txt) at 1,200,000 also shows effectively zero Z displacement for both wheel fixtures despite positive velocity. The pattern is consistent with precision loss in the native solver. These short samples do not establish a safe coordinate limit. Do not rely on far-coordinate vehicle travel. A fix needs consistent coordinates across rigid bodies, terrain contacts, constraints and saves. Applying extra wheel force would change normal gameplay.
