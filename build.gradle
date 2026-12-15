@@ -118,3 +118,13 @@ tasks.register('testRapier', Exec) {
                 '-cp', configurations.nativeTestReader.asPath, 'tools/native/Rapier3D.java', archive
     }
 }
+
+// Ship the matching source of the Porting Lib modules adapted in simulated/build.gradle.
+configurations { portingSources }
+['conditions', 'data', 'models'].each { module ->
+    dependencies.add('portingSources', "io.github.fabricators_of_create.Porting-Lib:${module}:3.1.0-beta.39+1.21.1:sources@jar")
+}
+tasks.register('releaseSources', Sync) {
+    from configurations.portingSources
+    into layout.buildDirectory.dir('porting-sources')
+}

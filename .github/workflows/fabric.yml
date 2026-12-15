@@ -31,9 +31,11 @@ jobs:
       - name: Compile all modules and validate native physics
         run: |
           set -o pipefail
-          ./gradlew --console=plain -PvanillaClientGameTest=true clean build build4In1Jar testRapier 2>&1 | tee build.log
+          ./gradlew --console=plain -PvanillaClientGameTest=true clean build build4In1Jar releaseSources testRapier 2>&1 | tee build.log
           python tools/distribution.py
           python tools/test_distribution.py
+          python tools/release.py
+          python tools/test_release.py
       - name: Run server GameTests
         run: |
           set -o pipefail
@@ -43,8 +45,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           set -o pipefail
-          ./gradlew --console=plain -PvanillaClientGameTest=true :aeronautics:runProductionServerSmoke :aeronautics:runProductionVerify 2>&1 | tee server.log
+          java -jar build/release/Install.jar --server-only
+          ./gradlew --console=plain -PvanillaClientGameTest=true -PreleaseProfile :aeronautics:runProductionServerSmoke :aeronautics:runProductionVerify 2>&1 | tee server.log
           grep -F AERONAUTICS_VERIFY_OK server.log
+          grep -F 'AERONAUTICS_COLLISION_FIXTURE missing-lazy' server.log
           ./gradlew --console=plain -PvanillaClientGameTest=true -PsplitBundle :aeronautics:runProductionServerSmoke 2>&1 | tee split.log
           grep -F AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK split.log
       - name: Preserve logs
@@ -57,13 +61,12 @@ jobs:
             aeronautics/build/test-results/test/*.xml
             aeronautics/build/production-smoke/server/probe-*.log
             aeronautics/build/run/gameTest/logs/latest.log
-      - name: Upload audited gameplay code only
+      - name: Upload verified Fabric prerelease and installer
         if: success() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
-          name: unofficial-gameplay-code-requires-local-inputs
+          name: Fabric-1.21.11-four-in-one
           path: |
-            dist/aeronautics-unofficial-*.jar
-            LICENSE.md
-            README.md
+            build/release/create-aeronautics-4in1-*.jar
+            build/release/Aeronautics-Fabric-*-setup.zip
           if-no-files-found: error

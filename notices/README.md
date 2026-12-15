@@ -1,0 +1,9 @@
+# Notices for the unofficial Fabric port
+
+The Simulated Team / The Creators of Aeronautics own the MIT gameplay code. See LICENSE.md. The port uses bobqianic's Fabric migration in LyXith/create-aeronautics-fly at 69001da85abeeac0578fac78e55705f1ca7970e6. The presentation files are reserved and are excluded from this distribution.
+
+Sable 2.0.3-fabric.1.21.11-port by RyanHCode remains a separate nested mod subject to PolyForm Shield 1.0.0. This gameplay add-on uses Sable for its intended physics functionality. Its license is included in sable.jar as LICENSE-sable.md. Observe the noncompetition condition. Companion 1.6.0 is MIT. The native archive includes Rapier under Apache 2.0. Maven Artifact, MixinExtras and Energy retain their own embedded notices. LZ4 Java 1.11.0 is Apache 2.0.
+
+Registrate by tterrag1098 and Registrate Refabricated by Fabricators of Create are covered by MPL 2.0. The adapted Registrate fork has been moved to dev.aeronautics_port.internal.registrate for binary compatibility. Create adapters retain the upstream Create and Create Fly notices. Treat the Veil compatibility files under LGPL 3.0 and the adapted Porting Lib modules under LGPL 2.1 or later. Porting Lib 3.1.0-beta.39+1.21.1 was adapted for the 1.21.11 API on 2026-12-15. See simulated/build.gradle for the exact transformations.
+
+The corresponding Java sources of these libraries and shims are included in META-INF/compat-sources.zip together with the transformation script. Keep their respective licenses and notices. You may modify the libraries for your own use and reverse engineer to debug modifications. To relink, replace the corresponding classes in META-INF/jars/simulated.jar with rebuilt compatible classes and reinsert that JAR, or use the published project sources and Gradle build. No other component license restricts these rights over the covered libraries.
