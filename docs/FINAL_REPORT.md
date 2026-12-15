@@ -1,3 +1,5 @@
+> This is the alpha 1 baseline. For the current release see [alpha 2 installation and validation](ALPHA_2.md).
+
 # Unofficial Aeronautics alpha for Minecraft Java 1.21.11
 
 **Verdict — suitable for disposable testing. Keep the existing survival world offline and untouched.** The port builds and runs with the real Sable and Rapier stack. It has passed tests for moving structures, powered rotors, wheels, balloon gas, inventory, rendering and persistence. Those checks cover selected scenarios. Both wheel tests failed at 1.2 million blocks. A complete flight, long-running survival operation and Windows execution remain unverified.

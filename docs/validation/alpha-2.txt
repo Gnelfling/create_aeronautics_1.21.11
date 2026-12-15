@@ -1,0 +1,39 @@
+573bc33b2c5a4057fe0ac0eb252f8d1c5fbf032f52797c67f91863c9365e15aa  build/release/create-aeronautics-4in1-fabric-1.21.11-1.0.0-alpha.2+mc1.21.11.jar
+ab2630c8bb43c2abee3a1f16c0cf07a00c31e54927fabe86bc06c04038741435  build/release/Aeronautics-Fabric-1.0.0-alpha.2+mc1.21.11-setup.zip
+sable_rapier_x86_64_linux.so scene 0 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+sable_rapier_x86_64_linux.so scene 1 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[17:58:39] [Server thread/INFO] (Minecraft) All 83 required tests passed :)
+BUILD SUCCESSFUL in 1m 32s
+Verified release modules and libraries ['aeronautics', 'at_yawk_lz4_lz4-java', 'mixinextras', 'offroad', 'org_apache_maven_maven-artifact', 'sable', 'simulated', 'team_reborn_energy']
+create-aeronautics-4in1-fabric-1.21.11-1.0.0-alpha.2+mc1.21.11.jar 573bc33b2c5a4057fe0ac0eb252f8d1c5fbf032f52797c67f91863c9365e15aa
+Verified 1540 pinned resources.
+[18:02:08] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[18:02:24] [Server thread/INFO]: AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK
+[18:02:25] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[18:02:29] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[18:02:42] [Download-2/ERROR]: Failed to fetch user properties
+[18:02:42] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[18:02:48] [Download-1/ERROR]: Failed to fetch Realms feature flags
+[18:02:57] [Render thread/INFO]: AERONAUTICS_PRODUCTION_CLIENT_SMOKE_OK
+[18:02:59] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[18:03:09] [main/INFO]: AERONAUTICS_COLLISION_FIXTURE missing-lazy
+[18:03:16] [Server thread/INFO]: AERONAUTICS_SAVE_OK edc6a299-27f9-4535-89c5-bb5add903284 y=130.03038024902344
+[18:03:17] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[18:03:18] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[18:03:28] [main/INFO]: AERONAUTICS_COLLISION_FIXTURE missing-lazy
+[18:03:34] [Server thread/INFO]: AERONAUTICS_RELOAD_OK edc6a299-27f9-4535-89c5-bb5add903284 y=121.50132751464844
+[18:03:36] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[18:03:46] [main/INFO]: AERONAUTICS_COLLISION_FIXTURE missing-lazy
+[18:03:52] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[18:03:54] [Server thread/INFO]: AERONAUTICS_VERIFY_OK edc6a299-27f9-4535-89c5-bb5add903284
+BUILD SUCCESSFUL in 2m
+test_bootstrap_and_compat_sources (__main__.ReleaseTest.test_bootstrap_and_compat_sources) ... ok
+test_legacy_reference_rejected (__main__.ReleaseTest.test_legacy_reference_rejected) ... ok
+test_nested_assets_rejected (__main__.ReleaseTest.test_nested_assets_rejected) ... ok
+test_setup_is_self_contained (__main__.ReleaseTest.test_setup_is_self_contained) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.109s
+
+OK
+Verified release modules and libraries ['aeronautics', 'at_yawk_lz4_lz4-java', 'mixinextras', 'offroad', 'org_apache_maven_maven-artifact', 'sable', 'simulated', 'team_reborn_energy']

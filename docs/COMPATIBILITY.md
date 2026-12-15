@@ -1,3 +1,5 @@
+> This is the alpha 1 baseline. For the current release see [alpha 2 installation and validation](ALPHA_2.md).
+
 # Minecraft Java Edition 1.21.11 compatibility
 
 ## Which source tree is this?
