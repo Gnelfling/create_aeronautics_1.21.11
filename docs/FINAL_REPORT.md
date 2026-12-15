@@ -7,17 +7,14 @@
 | Item | Location or value |
 |---|---|
 | Version | 1.0.0-alpha.1+mc1.21.11 |
-| GitHub | No URL. The authenticated GitHub integration returned “Resource not accessible by integration (createRepository)” for the requested new private repository Gnelfling/Aeronautics-1.21.11. Nothing was pushed. |
-| Local Git | /workspace/Aeronautics-1.21.11 on branch fabric-1.21.11 |
-| Implementation revision | `805d5f8fd51c6aadaeb5c37f214f955cd2739817`. The native diagnostic is at `f452d758c1c731adeb9eba486cfeb40994bdae45`. The final documentation commit is recorded in the exported REVISION file and Git bundle HEAD. |
-| Delivery | /workspace/Aeronautics-1.21.11-delivery.zip contains the files listed below, license, reports, sanitized test evidence and SHA256SUMS |
-| Portable Git history | dist/Aeronautics-1.21.11.bundle, dist/Aeronautics-1.21.11.patch |
-| Source archive | dist/Aeronautics-1.21.11-source.zip |
+| GitHub | [Gnelfling/create_aeronautics_1.21.11](https://github.com/Gnelfling/create_aeronautics_1.21.11) |
+| Source | Branch `main` contains the unofficial gameplay code, build scripts and validation evidence. |
+| Build outputs | Follow the [local build instructions](../README.md#local-build) to generate these files from authorized inputs. |
 | Shareable gameplay JAR | dist/aeronautics-unofficial-1.0.0-alpha.1+mc1.21.11.jar, requires the locally generated companion |
 | Gameplay SHA-256 | 6c773a6e65932bf672ea1dd5253394896282a6d87d382577ca9053ca569a1753 |
 | Local three-file installation | local/installation/1.0.0-alpha.1+mc1.21.11/mods/ in the build workspace only |
 
-Restore a working tree with history using `git clone -b fabric-1.21.11 Aeronautics-1.21.11.bundle Aeronautics-1.21.11`. Alternatively, apply the patch to an empty initialized repository with `git am --whitespace=nowarn /path/to/Aeronautics-1.21.11.patch`. The ZIP contains the tracked files. The build fetches pinned dependencies separately.
+Clone the project with `git clone https://github.com/Gnelfling/create_aeronautics_1.21.11.git`. The build fetches pinned dependencies separately.
 
 ## What runs
 
