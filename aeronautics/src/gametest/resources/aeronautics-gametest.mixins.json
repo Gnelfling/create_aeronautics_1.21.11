@@ -4,6 +4,7 @@
   "package": "dev.eriksonn.aeronautics.gametest.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "GameTestPositionMixin",
     "GameTestBatchFactoryMixin"
   ],
   "client": [

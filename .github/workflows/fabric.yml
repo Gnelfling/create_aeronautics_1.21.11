@@ -1,0 +1,68 @@
+name: Fabric 1.21.11 validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Prepare pinned build inputs without presentation assets
+        run: python tools/prepare.py
+      - name: Compile all modules and validate native physics
+        run: |
+          set -o pipefail
+          ./gradlew --console=plain -PvanillaClientGameTest=true clean build build4In1Jar testRapier 2>&1 | tee build.log
+          python tools/distribution.py
+      - name: Run server GameTests
+        run: |
+          set -o pipefail
+          ./gradlew --console=plain -PvanillaClientGameTest=true :aeronautics:runGameTest 2>&1 | tee gametest.log
+          grep -E 'All [1-9][0-9]+ required tests passed' gametest.log
+      - name: Launch dedicated builds and verify persistence over two restarts
+        if: runner.os == 'Linux'
+        run: |
+          set -o pipefail
+          ./gradlew --console=plain -PvanillaClientGameTest=true :aeronautics:runProductionServerSmoke :aeronautics:runProductionVerify 2>&1 | tee server.log
+          grep -F AERONAUTICS_VERIFY_OK server.log
+          ./gradlew --console=plain -PvanillaClientGameTest=true -PsplitBundle :aeronautics:runProductionServerSmoke 2>&1 | tee split.log
+          grep -F AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK split.log
+      - name: Preserve logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-${{ matrix.os }}
+          path: |
+            *.log
+            aeronautics/build/test-results/test/*.xml
+            aeronautics/build/production-smoke/server/probe-*.log
+            aeronautics/build/run/gameTest/logs/latest.log
+      - name: Upload audited gameplay code only
+        if: success() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unofficial-gameplay-code-requires-local-inputs
+          path: |
+            dist/aeronautics-unofficial-*.jar
+            LICENSE.md
+            README.md
+          if-no-files-found: error

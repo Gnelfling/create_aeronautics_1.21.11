@@ -177,6 +177,7 @@ tasks.register('generatePonderRuntimeOverrides', JavaExec) {
 }
 
 tasks.named('runGameTest').configure {
+    if (project.hasProperty('testOrigin')) jvmArgs "-Daeronautics.testOrigin=${project.property('testOrigin')}"
     if (project.hasProperty('updatePonderFixtures')) {
         jvmArgs "-Daeronautics.ponderMigrationOutput=${layout.buildDirectory.dir('ponder-migration/world').get().asFile.absolutePath}"
     }

@@ -1,5 +1,10 @@
 package dev.eriksonn.aeronautics.gametest;
 
+import com.zurrtum.create.AllBlocks;
+import com.zurrtum.create.content.kinetics.motor.CreativeMotorBlock;
+import com.zurrtum.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.ServerBalloon;
+import dev.eriksonn.aeronautics.content.blocks.hot_air.hot_air_burner.HotAirBurnerBlockEntity;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity;
 import dev.eriksonn.aeronautics.index.AeroBlocks;
 import dev.ryanhcode.offroad.Offroad;
@@ -7,12 +12,15 @@ import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity;
 import dev.ryanhcode.offroad.index.OffroadBlocks;
 import dev.ryanhcode.offroad.index.OffroadDataComponents;
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.companion.math.BoundingBox3i;
+import dev.simulated_team.simulated.multiloader.inventory.ItemInfoWrapper;
 import dev.simulated_team.simulated.util.SimAssemblyHelper;
+import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import dev.simulated_team.simulated.multiloader.inventory.ItemInfoWrapper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -22,8 +30,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-
-import java.util.List;
+import org.joml.Vector3d;
 
 public final class VehicleGameTests {
     @GameTest(maxTicks = 30, skyAccess = true)
@@ -57,7 +64,7 @@ public final class VehicleGameTests {
     public void poweredPropellerReversesThrust(GameTestHelper helper) {
         var pos = new BlockPos(2, 2, 2);
         helper.setBlock(pos, AeroBlocks.WOODEN_PROPELLER.getDefaultState()
-                .setValue(BlockStateProperties.FACING, net.minecraft.core.Direction.UP));
+                .setValue(BlockStateProperties.FACING, Direction.UP));
         var rotor = (BasePropellerBlockEntity)helper.getLevel().getBlockEntity(helper.absolutePos(pos));
         rotor.setSpeed(64);
         rotor.tick();
@@ -102,5 +109,105 @@ public final class VehicleGameTests {
         helper.assertTrue(inventory.extractSlot(0, 2, false).getCount() == 1
                 && inventory.extractSlot(0, 1, false).isEmpty(), Component.literal("Tire duplicated"));
         helper.succeed();
+    }
+
+    @GameTest(maxTicks = 60, skyAccess = true)
+    public void createMotorLiftsAssembledRotor(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var start = helper.absolutePos(new BlockPos(3, 4, 3));
+        level.setBlockAndUpdate(start, AllBlocks.CREATIVE_MOTOR.defaultBlockState()
+                .setValue(CreativeMotorBlock.FACING, Direction.UP));
+        level.setBlockAndUpdate(start.above(), AeroBlocks.WOODEN_PROPELLER.getDefaultState()
+                .setValue(BlockStateProperties.FACING, Direction.UP));
+        var motor = (CreativeMotorBlockEntity)level.getBlockEntity(start);
+        motor.generatedSpeed.setValue(-256);
+        var body = SubLevelAssemblyHelper.assembleBlocks(level, start, List.of(start, start.above()),
+                new BoundingBox3i(start, start.above()));
+        var hub = body.getPlot().getCenterBlock();
+        double initialY = body.logicalPose().position().y();
+        helper.runAfterDelay(16, () -> {
+            var rotor = (BasePropellerBlockEntity)level.getBlockEntity(hub.above());
+            double velocity = RigidBodyHandle.of(body).getLinearVelocity(new Vector3d()).y;
+            double rise = body.logicalPose().position().y() - initialY;
+            helper.assertTrue(rotor != null && hub.equals(rotor.source) && rotor.isActive() && rotor.getScaledThrust() > 0
+                            && velocity > 0 && rise > .05 && Double.isFinite(rise),
+                    Component.literal("Rotor lift failed. dy=" + rise + " vy=" + velocity
+                            + " rpm=" + (rotor == null ? "missing" : rotor.getSpeed())
+                            + " thrust=" + (rotor == null ? "missing" : rotor.getScaledThrust())));
+            body.markRemoved();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 40, skyAccess = true)
+    public void drivenWheelsAccelerateOnSolidGround(GameTestHelper helper) {
+        var level = helper.getLevel();
+        for (int x = 0; x < 7; ++x) for (int z = 0; z < 7; ++z)
+            helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE.defaultBlockState());
+        var center = helper.absolutePos(new BlockPos(3, 3, 3));
+        var blocks = new java.util.ArrayList<BlockPos>();
+        for (int dz = -1; dz <= 1; dz++) {
+            var axle = center.south(dz);
+            level.setBlockAndUpdate(axle, Blocks.IRON_BLOCK.defaultBlockState());
+            blocks.add(axle);
+            if (dz == 0) continue;
+            for (var facing : List.of(Direction.WEST, Direction.EAST)) {
+                var pos = axle.relative(facing);
+                level.setBlockAndUpdate(pos, OffroadBlocks.WHEEL_MOUNT.getDefaultState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+                var wheel = (WheelMountBlockEntity)level.getBlockEntity(pos);
+                wheel.getInventory().setItem(0, new ItemStack(BuiltInRegistries.ITEM.getValue(Offroad.path("tire"))));
+                blocks.add(pos);
+            }
+        }
+        var body = SubLevelAssemblyHelper.assembleBlocks(level, center, blocks, BoundingBox3i.from(blocks));
+        var hub = body.getPlot().getCenterBlock();
+        var handle = RigidBodyHandle.of(body);
+        // Supply axle RPM for the traction test independently of the drivetrain.
+        for (int i = 1; i <= 8; i++) helper.runAfterDelay(i, () -> {
+            for (int dx : new int[]{-1, 1}) for (int dz : new int[]{-1, 1}) {
+                var wheel = (WheelMountBlockEntity)level.getBlockEntity(hub.offset(dx, 0, dz));
+                helper.assertTrue(wheel != null && !wheel.getHeldItem().isEmpty(), Component.literal("Lost wheel"));
+                wheel.setSpeed(32);
+            }
+        });
+        double z = body.logicalPose().position().z();
+        helper.runAfterDelay(9, () -> {
+            var velocity = handle.getLinearVelocity(new Vector3d());
+            double moved = body.logicalPose().position().z() - z;
+            helper.assertTrue(velocity.isFinite() && Math.abs(velocity.z) > .01 && Math.abs(moved) > .001,
+                    Component.literal("No traction. dz=" + moved + " velocity=" + velocity));
+            body.markRemoved();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 80, skyAccess = true)
+    public void redstoneBurnerFillsAndCoolsEnvelope(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var base = new BlockPos(3, 2, 3);
+        // An open-bottomed envelope with a 3 x 3 interior and a clear burner ray.
+        for (int dy = 1; dy <= 4; dy++) for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            if (dy == 4 || Math.abs(dx) == 2 || Math.abs(dz) == 2)
+                helper.setBlock(base.offset(dx, dy, dz), AeroBlocks.WHITE_ENVELOPE_BLOCK.getDefaultState());
+        }
+        helper.setBlock(base, AeroBlocks.HOT_AIR_BURNER.getDefaultState());
+        helper.setBlock(base.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        var heater = (HotAirBurnerBlockEntity)level.getBlockEntity(helper.absolutePos(base));
+        helper.runAfterDelay(25, () -> {
+            if (!(heater.getBalloon() instanceof ServerBalloon balloon))
+                throw helper.assertionException("No envelope found by the powered burner");
+            double volume = balloon.getTotalFilledVolume();
+            double lift = balloon.getTotalLift();
+            helper.assertTrue(volume > 0 && volume <= balloon.getCapacity() && lift > 0 && Double.isFinite(lift),
+                    Component.literal("Invalid buoyancy or fill volume"));
+            helper.setBlock(base.below(), Blocks.AIR.defaultBlockState());
+            helper.runAfterDelay(25, () -> {
+                helper.assertTrue(!heater.canOutputGas() && balloon.getTotalLift() < lift
+                                && balloon.getTotalFilledVolume() < volume,
+                        Component.literal("Unpowered envelope failed to cool"));
+                helper.succeed();
+            });
+        });
     }
 }
