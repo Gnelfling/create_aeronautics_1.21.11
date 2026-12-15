@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "dev.eriksonn.aeronautics.gametest.generated.GeneratedPonderGameTests",
+      "dev.eriksonn.aeronautics.gametest.VehicleGameTests",
       "dev.eriksonn.aeronautics.gametest.FunctionalGameTests"
     ],
     "fabric-client-gametest": [

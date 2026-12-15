@@ -21,10 +21,8 @@ dependencies {
 
     // Runtime dependencies which are not nested in the four-in-one distribution.
     // Loom's production tasks put these alongside the packaged JAR as real mods.
-    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    productionRuntimeMods("net.fabricmc.fabric-api:fabric-api:${fabric_version}") { transitive = false }
     productionRuntimeMods "maven.modrinth:create-fly:${create_fly_version}"
-    productionRuntimeMods "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
-    productionRuntimeMods "teamreborn:energy:${energy_version}"
 }
 
 def productionBundle = rootProject.tasks.named('build4In1Jar')
@@ -68,12 +66,12 @@ tasks.register('runProductionServerSmoke', ServerProductionRunTask) {
         runDirectory.mkdirs()
         new File(runDirectory, 'eula.txt').setText('eula=true' + System.lineSeparator(), 'UTF-8')
         new File(runDirectory, 'server.properties').setText(
-                'server-port=0' + System.lineSeparator()
+                'server-ip=127.0.0.1' + System.lineSeparator() + 'server-port=0' + System.lineSeparator()
                         + 'online-mode=false' + System.lineSeparator(),
                 'UTF-8'
         )
     }
-    doLast { requireProductionSmokeMarker(delegate, 'AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK') }
+    doLast { requireProductionSmokeMarker(delegate, 'AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK', ['[Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key']) }
 }
 
 tasks.register('runProductionClientSmoke', ClientProductionRunTask) {
@@ -124,5 +122,59 @@ dependencies {
         add('modGametestRuntimeOnly', "maven.modrinth:iris:${iris_version}")
         add('modGametestRuntimeOnly', "maven.modrinth:entityculling:${entityculling_version}")
         add('modGametestRuntimeOnly', entityCullingGametestLibraries)
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+// Remap only the test entrypoint. No test code or fixtures are injected into the shipped mod.
+def probeClasses = tasks.register('probeClassesJar', Jar) {
+    from(sourceSets.gametest.output.classesDirs) { include 'dev/eriksonn/aeronautics/probe/**' }
+    from('src/probe')
+    archiveClassifier = 'probe-dev'
+    destinationDirectory = layout.buildDirectory.dir('probe')
+}
+def probeJar = tasks.register('probeJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = probeClasses.flatMap { it.archiveFile }
+    dependsOn probeClasses
+    archiveClassifier = 'probe'
+    destinationDirectory = layout.buildDirectory.dir('probe')
+    addNestedDependencies = false
+    classpath.from(sourceSets.gametest.compileClasspath)
+}
+
+def worldId = UUID.randomUUID().toString()
+['Save', 'Reload'].each { phase ->
+    tasks.register("runProduction${phase}", ServerProductionRunTask) {
+        group = 'verification'
+        dependsOn(productionBundle, probeJar)
+        if (phase == 'Reload') dependsOn('runProductionSave')
+        mustRunAfter('runProductionServerSmoke')
+        mods.setFrom(productionBundle, probeJar, configurations.productionRuntimeMods)
+        runDir.set(layout.buildDirectory.dir('production-smoke/server'))
+        jvmArgs.addAll(['-Xmx2G', "-Daeronautics.disposable=${worldId}".toString(),
+                        "-Daeronautics.reload=${phase == 'Reload'}".toString()])
+        doFirst {
+            prepareProductionSmokeRun(delegate)
+            def dir = runDir.get().asFile
+            dir.mkdirs()
+            new File(dir, 'eula.txt').text = "eula=true\n"
+            new File(dir, 'server.properties').text = "level-name=test-${worldId}\n" +
+                    "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\n" +
+                    'generator-settings={"biome":"minecraft:plains","layers":[{"height":1,"block":"minecraft:bedrock"},{"height":3,"block":"minecraft:dirt"}]}\n' +
+                    "view-distance=3\nsimulation-distance=3\ngenerate-structures=false\n"
+        }
+        doLast {
+            def dir = runDir.get().asFile
+            new File(dir, "probe-${phase}.log").bytes = new File(dir, 'logs/latest.log').bytes
+            requireProductionSmokeMarker(delegate, "AERONAUTICS_${phase.toUpperCase(Locale.ROOT)}_OK",
+                    ['[Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key'])
+        }
     }
 }

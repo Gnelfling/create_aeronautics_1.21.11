@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "aeronautics_persistence_test",
+  "version": "1.0.0",
+  "environment": "server",
+  "entrypoints": {"main": ["dev.eriksonn.aeronautics.probe.PersistenceTest"]},
+  "depends": {"aeronautics": "*", "sable": "*", "minecraft": "1.21.11"}
+}

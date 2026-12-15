@@ -134,16 +134,8 @@ public class ServerBalloon extends Balloon {
         gradient.set(pressureX, pressureY, pressureZ).div(diff);
         pose.orientation().transformInverse(gradient);
 
-        //compute force and torque
-        force.set(gravity).mul(-this.totalLift);
-        torque.set(localAveragePosition).mul(pressure);
-        torque.fma(1.0/capacity,this.translatedOuterProduct.transform(gradient));
-        torque.cross(force);
-        force.mul(pressure);
-
-        // torque and force are both in momentum units, let's get them into acceleration
-        force.mul(timeStep);
-        torque.mul(timeStep);
+        if (!BalloonImpulse.compute(gravity, localAveragePosition, this.translatedOuterProduct.transform(gradient),
+                this.totalLift, pressure, capacity, timeStep, force, torque)) return;
 
         final QueuedForceGroup forceGroup = subLevel.getOrCreateQueuedForceGroup(ForceGroups.BALLOON_LIFT.get());
         forceGroup.getForceTotal().applyLinearAndAngularImpulse(force, torque);
