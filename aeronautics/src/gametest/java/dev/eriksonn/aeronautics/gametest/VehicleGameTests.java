@@ -141,6 +141,15 @@ public final class VehicleGameTests {
 
     @GameTest(maxTicks = 40, skyAccess = true)
     public void drivenWheelsAccelerateOnSolidGround(GameTestHelper helper) {
+        checkTraction(helper, false);
+    }
+
+    @GameTest(maxTicks = 40, skyAccess = true)
+    public void createDriveSurvivesAssembly(GameTestHelper helper) {
+        checkTraction(helper, true);
+    }
+
+    private void checkTraction(GameTestHelper helper, boolean powered) {
         var level = helper.getLevel();
         for (int x = 0; x < 7; ++x) for (int z = 0; z < 7; ++z)
             helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE.defaultBlockState());
@@ -152,7 +161,15 @@ public final class VehicleGameTests {
             blocks.add(axle);
             if (dz == 0) continue;
             for (var facing : List.of(Direction.WEST, Direction.EAST)) {
-                var pos = axle.relative(facing);
+                if (powered) {
+                    var drive = axle.relative(facing);
+                    level.setBlockAndUpdate(drive, AllBlocks.CREATIVE_MOTOR.defaultBlockState()
+                            .setValue(CreativeMotorBlock.FACING, facing));
+                    var motor = (CreativeMotorBlockEntity)level.getBlockEntity(drive);
+                    motor.generatedSpeed.setValue(32 * facing.getStepX());
+                    blocks.add(drive);
+                }
+                var pos = axle.relative(facing, powered ? 2 : 1);
                 level.setBlockAndUpdate(pos, OffroadBlocks.WHEEL_MOUNT.getDefaultState()
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
                 var wheel = (WheelMountBlockEntity)level.getBlockEntity(pos);
@@ -163,12 +180,18 @@ public final class VehicleGameTests {
         var body = SubLevelAssemblyHelper.assembleBlocks(level, center, blocks, BoundingBox3i.from(blocks));
         var hub = body.getPlot().getCenterBlock();
         var handle = RigidBodyHandle.of(body);
-        // Supply axle RPM for the traction test independently of the drivetrain.
-        for (int i = 1; i <= 8; i++) helper.runAfterDelay(i, () -> {
+        // Direct RPM isolates tire traction. The second fixture relies solely on Create's network.
+        for (int i = powered ? 8 : 1; i <= 8; i++) helper.runAfterDelay(i, () -> {
             for (int dx : new int[]{-1, 1}) for (int dz : new int[]{-1, 1}) {
-                var wheel = (WheelMountBlockEntity)level.getBlockEntity(hub.offset(dx, 0, dz));
+                var shaft = hub.offset(dx, 0, dz);
+                var wheel = (WheelMountBlockEntity)level.getBlockEntity(powered ? shaft.offset(dx, 0, 0) : shaft);
                 helper.assertTrue(wheel != null && !wheel.getHeldItem().isEmpty(), Component.literal("Lost wheel"));
-                wheel.setSpeed(32);
+                if (powered) {
+                    helper.assertTrue(shaft.equals(wheel.source) && wheel.getSpeed() == 32,
+                            Component.literal("Missing drive at " + shaft + " speed=" + wheel.getSpeed()));
+                } else {
+                    wheel.setSpeed(32);
+                }
             }
         });
         double z = body.logicalPose().position().z();
