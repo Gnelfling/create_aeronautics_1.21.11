@@ -1,0 +1,79 @@
+Personal installation script with --verify and packaging regression tests
+Selected console lines. Long lines end in three dots.
+
+Ready for Gradle. Presentation assets supplied: True
+> Task :build4In1Jar UP-TO-DATE
+> Task :testRapier
+Rapier archive [sable_rapier_aarch64_linux.so, sable_rapier_aarch64_macos.dylib, sable_rapier_aarch64_windows.dll, sable_rapier_x86_64_linux.so, sable_rapier_x86_64_macos.dylib, sable_rapier_x86_64_windows.dll]
+[2026-12-15T17:17:06.662850326Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 0 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[2026-12-15T17:17:06.668146868Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 1 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+BUILD SUCCESSFUL in 11s
+40 actionable tasks: 1 executed, 39 up-to-date
+> Task :aeronautics:runGameTest
+[17:17:10] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:17:12] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:17:25] [main/INFO] (Minecraft) Loaded 3538 recipes
+[17:17:25] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T17:17:25.965992523Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:17:26.471227409Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:17:26.507875625Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:17:28] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[17:17:32] [Server thread/INFO] (Minecraft) ========= 83 GAME TESTS COMPLETE IN 6.009 s ======================
+[17:17:32] [Server thread/INFO] (Minecraft) All 83 required tests passed :)
+BUILD SUCCESSFUL in 25s
+22 actionable tasks: 3 executed, 19 up-to-date
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:runProductionServerSmoke
+[17:17:36] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:17:37] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:17:51] [main/INFO]: Loaded 3538 recipes
+[17:17:51] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T17:17:52.355532242Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:17:52.637957123Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:17:52.656246716Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:17:52] [Server thread/INFO]: AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK
+[17:17:53] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+> Task :aeronautics:runProductionSave
+[17:17:57] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:17:58] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:18:11] [main/INFO]: Loaded 3538 recipes
+[17:18:11] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T17:18:12.142876663Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:12.762977147Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:12.792156732Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:18:13] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[17:18:13] [Server thread/INFO]: AERONAUTICS_SAVE_OK 389fab0f-9ed7-4344-aedd-ced7c90a10c5 y=130.03038024902344
+> Task :aeronautics:runProductionReload
+[17:18:15] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:18:17] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:18:29] [main/INFO]: Loaded 3538 recipes
+[17:18:29] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T17:18:30.094265297Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:30.461587522Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:30.496674933Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:18:31] [Server thread/INFO]: AERONAUTICS_RELOAD_OK 389fab0f-9ed7-4344-aedd-ced7c90a10c5 y=121.50132751464844
+> Task :aeronautics:runProductionVerify
+[17:18:33] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:18:34] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:18:46] [main/INFO]: Loaded 3538 recipes
+[17:18:46] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T17:18:46.944300483Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:47.125579144Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:18:47.172075163Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:18:49] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[17:18:50] [Server thread/INFO]: AERONAUTICS_VERIFY_OK 389fab0f-9ed7-4344-aedd-ced7c90a10c5
+BUILD SUCCESSFUL in 1m 17s
+32 actionable tasks: 4 executed, 28 up-to-date
+Checked offroad 84 classes
+Checked simulated 844 classes
+Checked aeronautics 266 classes
+Gameplay SHA-256 6c773a6e65932bf672ea1dd5253394896282a6d87d382577ca9053ca569a1753
+test_local_dependency_required (__main__.DistributionTest.test_local_dependency_required) ... ok
+test_no_embedded_library (__main__.DistributionTest.test_no_embedded_library) ... ok
+test_no_reserved_asset (__main__.DistributionTest.test_no_reserved_asset) ... ok
+test_notice_required (__main__.DistributionTest.test_notice_required) ... ok
+test_recursive_audit (__main__.DistributionTest.test_recursive_audit) ... ok
+Ran 5 tests in 0.858s
+OK

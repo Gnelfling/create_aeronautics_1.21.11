@@ -1,0 +1,37 @@
+Independent source-only checkout of the implementation revision
+Selected console lines. Long lines end in three dots.
+
+Ready for Gradle. Presentation assets supplied: False
+> Task :testRapier
+Rapier archive [sable_rapier_aarch64_linux.so, sable_rapier_aarch64_macos.dylib, sable_rapier_aarch64_windows.dll, sable_rapier_x86_64_linux.so, sable_rapier_x86_64_macos.dylib, sable_rapier_x86_64_windows.dll]
+[2026-12-15T17:19:05.253182414Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 0 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[2026-12-15T17:19:05.272382433Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 1 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:runGameTest
+[17:19:10] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:19:11] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:19:27] [main/INFO] (Minecraft) Loaded 3538 recipes
+[17:19:27] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T17:19:27.564395668Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:19:27.942753870Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:19:27.989249780Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:19:30] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[17:19:32] [Server thread/INFO] (Minecraft) ========= 26 GAME TESTS COMPLETE IN 4.588 s ======================
+[17:19:32] [Server thread/INFO] (Minecraft) All 26 required tests passed :)
+BUILD SUCCESSFUL in 37s
+47 actionable tasks: 6 executed, 41 up-to-date
+Checked offroad 84 classes
+Checked simulated 844 classes
+Checked aeronautics 266 classes
+Gameplay SHA-256 6c773a6e65932bf672ea1dd5253394896282a6d87d382577ca9053ca569a1753
+No installation staged. Supply authorized local assets first.
+test_local_dependency_required (__main__.DistributionTest.test_local_dependency_required) ... ok
+test_no_embedded_library (__main__.DistributionTest.test_no_embedded_library) ... ok
+test_no_reserved_asset (__main__.DistributionTest.test_no_reserved_asset) ... ok
+test_notice_required (__main__.DistributionTest.test_notice_required) ... ok
+test_recursive_audit (__main__.DistributionTest.test_recursive_audit) ... ok
+Ran 5 tests in 0.811s
+OK
+Gameplay JARs are byte-identical

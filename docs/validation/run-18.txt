@@ -1,0 +1,19 @@
+Server tests with the additional assembled Create four-motor test
+Selected console lines. Long lines end in three dots.
+
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:runGameTest
+[09:21:11] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+> Task :aeronautics:runGameTest
+[09:21:13] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:21:27] [main/INFO] (Minecraft) Loaded 3538 recipes
+[09:21:27] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:21:27.618899366Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:21:28.128982652Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:21:28.168133404Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:21:30] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[09:21:34] [Server thread/INFO] (Minecraft) ========= 83 GAME TESTS COMPLETE IN 6.168 s ======================
+[09:21:34] [Server thread/INFO] (Minecraft) All 83 required tests passed :)
+> Task :aeronautics:prepareMultiplayerTest
+BUILD SUCCESSFUL in 27s
+38 actionable tasks: 6 executed, 32 up-to-date

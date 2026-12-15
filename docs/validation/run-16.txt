@@ -1,0 +1,55 @@
+Combined remapped production server, client and three persistence boots
+Selected console lines. Long lines end in three dots.
+
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:runProductionServerSmoke
+[09:17:14] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:17:15] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:17:27] [main/INFO]: Loaded 3538 recipes
+[09:17:27] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T09:17:27.817585148Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:17:30] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[2026-12-15T09:17:36.354782672Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:17:36.376713287Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:17:36] [Server thread/INFO]: AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK
+> Task :aeronautics:runProductionClientSmoke
+> Task :aeronautics:runProductionClientSmoke
+[09:17:46] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:17:47] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:17:59] [Render thread/INFO]: OpenGL debug message: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES'
+[09:18:00] [Render thread/INFO]: Registering Ponder Scenes took 188.3 ms
+[09:18:01] [Download-2/ERROR]: Failed to fetch user properties
+[09:18:01] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[09:18:04] [Download-3/ERROR]: Failed to fetch Realms feature flags
+[09:18:09] [Render thread/INFO]: AERONAUTICS_PRODUCTION_CLIENT_SMOKE_OK
+> Task :aeronautics:runProductionSave
+[09:18:11] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:18:12] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:18:23] [main/INFO]: Loaded 3538 recipes
+[09:18:23] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T09:18:24.617146813Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:25.313143068Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:25.354683388Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:18:26] [Server thread/INFO]: AERONAUTICS_SAVE_OK 2c6cbb4d-d886-4940-9be6-52f4c9c25e15 y=130.03038024902344
+[09:18:26] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+> Task :aeronautics:runProductionReload
+[09:18:28] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:18:29] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:18:41] [main/INFO]: Loaded 3538 recipes
+[09:18:41] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T09:18:42.026544808Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:42.216916235Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:42.247281158Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:18:43] [Server thread/INFO]: AERONAUTICS_RELOAD_OK 2c6cbb4d-d886-4940-9be6-52f4c9c25e15 y=121.50132751464844
+> Task :aeronautics:runProductionVerify
+[09:18:44] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:18:45] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:18:57] [main/INFO]: Loaded 3538 recipes
+[09:18:57] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T09:18:57.854958269Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:58.323006536Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:18:58.374019631Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:19:00] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[09:19:01] [Server thread/INFO]: AERONAUTICS_VERIFY_OK 2c6cbb4d-d886-4940-9be6-52f4c9c25e15
+BUILD SUCCESSFUL in 2m 21s
+34 actionable tasks: 7 executed, 27 up-to-date

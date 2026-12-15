@@ -1,0 +1,21 @@
+Exploratory server run at -PtestOrigin=1200000
+Selected console lines. Long lines end in three dots.
+
+> Task :aeronautics:runGameTest
+[17:19:38] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:19:41] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:19:55] [main/INFO] (Minecraft) Loaded 3538 recipes
+[17:19:55] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T17:19:55.541120687Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:19:56.347370962Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:19:56.376693749Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:19:58] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[17:20:03] [Server thread/ERROR] (Minecraft) aeronautics-gametest:vehicle_game_tests_driven_wheels_accelerate_on_solid_ground failed at 1200125, -59, 1200165! No traction. dz=0.0 velocity=( 0.000E+0 -5.673E-2  3.894E+0) on tick 9
+[17:20:03] [Server thread/ERROR] (Minecraft) aeronautics-gametest:vehicle_game_tests_create_drive_survives_assembly failed at 1200138, -59, 1200165! No traction. dz=7.450580596923828E-9 velocity=(-3.140E-10 -1.845E-1  2.827E+0) on tick 9
+[17:20:05] [Server thread/INFO] (Minecraft) ========= 83 GAME TESTS COMPLETE IN 8.730 s ======================
+[17:20:05] [Server thread/INFO] (Minecraft) 2 required tests failed :(
+[17:20:05] [Server thread/INFO] (Minecraft)    - aeronautics-gametest:vehicle_game_tests_driven_wheels_accelerate_on_solid_ground: No traction. dz=0.0 velocity=( 0.000E+0 -5.673E-2  3.894E+0) on tick 9
+[17:20:05] [Server thread/INFO] (Minecraft)    - aeronautics-gametest:vehicle_game_tests_create_drive_survives_assembly: No traction. dz=7.450580596923828E-9 velocity=(-3.140E-10 -1.845E-1  2.827E+0) on tick 9
+> Task :aeronautics:runGameTest FAILED
+BUILD FAILED in 30s
+22 actionable tasks: 3 executed, 19 up-to-date

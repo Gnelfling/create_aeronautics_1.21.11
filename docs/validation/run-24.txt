@@ -1,0 +1,24 @@
+Isolated native solver, nine-tick displacement at seven origins
+Selected console lines. Long lines end in three dots.
+
+> Task :testRapier
+Rapier archive [sable_rapier_aarch64_linux.so, sable_rapier_aarch64_macos.dylib, sable_rapier_aarch64_windows.dll, sable_rapier_x86_64_linux.so, sable_rapier_x86_64_macos.dylib, sable_rapier_x86_64_windows.dll]
+[2026-12-15T17:20:51.886607625Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 0 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[2026-12-15T17:20:51.892222738Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 1 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[2026-12-15T17:20:51.893340931Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=0.0 nine-tick dz=1.01953125
+[2026-12-15T17:20:51.894626803Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=1024.0 nine-tick dz=1.01953125
+[2026-12-15T17:20:51.895068917Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=30000.0 nine-tick dz=1.01171875
+[2026-12-15T17:20:51.895459344Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=100000.0 nine-tick dz=1.0
+[2026-12-15T17:20:51.895860948Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=300000.0 nine-tick dz=0.0
+[2026-12-15T17:20:51.896231035Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=600000.0 nine-tick dz=0.0
+[2026-12-15T17:20:51.896610446Z] [INFO] (sable_rapier) Rapier scene initialized
+Rapier origin=1200000.0 nine-tick dz=0.0
+BUILD SUCCESSFUL in 2s

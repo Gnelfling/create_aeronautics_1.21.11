@@ -1,0 +1,17 @@
+Initial full server run with local presentation inputs
+Selected console lines. Long lines end in three dots.
+
+> Task :aeronautics:runGameTest
+[09:16:09] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:16:11] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:16:25] [main/ERROR] (Minecraft) Failed to load properties from file: server.properties
+[09:16:28] [main/INFO] (Minecraft) Loaded 3538 recipes
+[09:16:28] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:16:28.923007562Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:16:29.538155287Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:16:29.571312260Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:16:31] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[09:16:39] [Server thread/INFO] (Minecraft) ========= 82 GAME TESTS COMPLETE IN 10.04 s ======================
+[09:16:39] [Server thread/INFO] (Minecraft) All 82 required tests passed :)
+BUILD SUCCESSFUL in 33s
+22 actionable tasks: 4 executed, 18 up-to-date

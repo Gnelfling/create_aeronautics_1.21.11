@@ -1,0 +1,4 @@
+[09:23:58] [Server thread/INFO]: ObserverA joined the game
+[09:23:59] [Server thread/INFO]: ObserverB joined the game
+[09:24:10] [Server thread/INFO]: Body landed b4b74834-4ab6-4f2a-9509-e12749772fee ( 8.498E+0 -5.861E+1  8.498E+0)
+[09:24:11] [Server thread/INFO]: AERONAUTICS_TWO_PLAYERS_OK b4b74834-4ab6-4f2a-9509-e12749772fee

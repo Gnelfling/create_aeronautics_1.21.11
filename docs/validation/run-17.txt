@@ -1,0 +1,77 @@
+Split distribution production launches and development client GameTests
+Selected console lines. Long lines end in three dots.
+
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:runProductionServerSmoke
+[09:19:13] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:19:14] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:19:27] [main/INFO]: Loaded 3538 recipes
+[09:19:27] [main/INFO]: Loaded 2872 advancements
+[2026-12-15T09:19:27.877348291Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:19:28.226207779Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:19:28.268632262Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:19:28] [Server thread/INFO]: AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK
+[09:19:30] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+> Task :aeronautics:runProductionClientSmoke
+[09:19:32] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:19:34] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:19:47] [Render thread/INFO]: OpenGL debug message: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES'
+[09:19:48] [Render thread/INFO]: Registering Ponder Scenes took 181.1 ms
+[09:19:49] [Download-2/ERROR]: Failed to fetch user properties
+[09:19:49] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+[09:19:53] [Download-3/ERROR]: Failed to fetch Realms feature flags
+[09:19:57] [Render thread/INFO]: AERONAUTICS_PRODUCTION_CLIENT_SMOKE_OK
+> Task :aeronautics:runClientGameTest
+[09:19:59] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[09:20:01] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[09:20:13] [Render thread/ERROR] (Minecraft) Illegal option value 0 for Anisotropic Filtering
+[09:20:14] [Render thread/INFO] (Minecraft) OpenGL debug message: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES'
+[09:20:15] [Render thread/INFO] (PonderIndex) Registering Ponder Scenes took 134.7 ms
+[09:20:15] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[09:20:26] [Render thread/INFO] (Minecraft) Loaded 3538 recipes
+[09:20:26] [Render thread/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:20:27.460198005Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:28.336793678Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:28.358253333Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:20:30] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[09:20:36] [Render thread/INFO] (Minecraft) Loaded 3590 recipes
+[09:20:36] [Render thread/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:20:36.975097727Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:37.247147852Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:37.256975311Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:20:38] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[09:20:40] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_RENDERED_CLIENT_THIN_EDGE sampleCount=17, minimumSupportedVerticalVelocity=-0.0784000015258789, minimumVerticalStep=-0.6517088341626192, minimumUnexpectedVerticalStep=-3.969047313034935E-15
+[09:20:42] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_RENDERED_CLIENT_SLOPE before=ClientMotionState[position=(27.33676627718745, 97.55020389420545, 1.5000000223517418), localPosition=(2.0481030971180536E7, 129.19283629585823, 2.04830815E7), deltaMovement=(0.001033772281893601, -0.07684306171051081, 0.0), inheritedVelocity=(0.0, 0.0, 0.0), onGround=true, tracking=true, collision=vertical=true, below=true, horizontal=false, result=(0.0032264450571973594, 0.0027073...
+[09:20:44] [Render thread/INFO] (Minecraft) Loaded 3642 recipes
+[09:20:44] [Render thread/INFO] (Minecraft) Loaded 2872 advancements
+[09:20:44] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[09:20:45] [Thread-20/INFO] (Minecraft) Loaded 3694 recipes
+[09:20:45] [Thread-20/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:20:45.564819118Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:45.754238402Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:45.771580391Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:20:45] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[09:20:45] [Render thread/ERROR] (Minecraft) @ Render
+[09:20:45] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[09:20:45] [Download-3/ERROR] (Minecraft) Failed to retrieve profile key pair
+[09:20:49] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[09:20:50] [Render thread/INFO] (Minecraft) Loaded 23 advancements
+[09:20:51] [Render thread/INFO] (Minecraft) Loaded 31 advancements
+[09:20:51] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_BELT_CREATED_INSIDE_SUBSTRUCTURE environment=multiplayer, state={BeltAssemblyState[segmentCount=8, controllerPresent=true, speed=32.0, controllerPosition=20481032, 129, 20481033]}
+[09:20:53] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_IN_SUBSTRUCTURE_CLIENT_BELT environment=multiplayer, before={ClientBeltState[localPlayerPosition=(2.048103643333333E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, after={ClientBeltState[localPlayerPosition=(2.0481034966666587E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, localMovement=(-1.4666...
+[09:20:54] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_SUBSTRUCTURE_BELT_END_DISCHARGE environment=multiplayer, fullyClearCenterX=2.0481031699999988E7, before={ClientBeltState[localPlayerPosition=(2.04810325E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, after={ClientBeltState[localPlayerPosition=(2.0481031695833318E7, 129.75, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=false, tra...
+[09:20:55] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_NON_PLAYER_ENTITY_SYNC environment=multiplayer, expected=(2.04810315E7, 129.75, 2.04810335E7), client=(2.04810315E7, 130.16666666666669, 2.04810335E7), server=(2.04810315E7, 129.75, 2.04810335E7)
+[09:20:57] [Render thread/INFO] (Minecraft) Loaded 3746 recipes
+[09:20:57] [Render thread/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T09:20:57.272011112Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:57.466939401Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T09:20:57.481421415Z] [INFO] (sable_rapier) Rapier scene initialized
+[09:20:58] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[09:20:59] [Render thread/INFO] (Minecraft) Loaded 23 advancements
+[09:21:00] [Render thread/INFO] (Minecraft) Loaded 31 advancements
+[09:21:00] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_BELT_CREATED_INSIDE_SUBSTRUCTURE environment=singleplayer, state={BeltAssemblyState[segmentCount=8, controllerPresent=true, speed=32.0, controllerPosition=20481032, 129, 20481033]}
+[09:21:02] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_IN_SUBSTRUCTURE_CLIENT_BELT environment=singleplayer, before={ClientBeltState[localPlayerPosition=(2.048103643333333E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, after={ClientBeltState[localPlayerPosition=(2.0481034966666587E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, localMovement=(-1.466...
+[09:21:04] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_SUBSTRUCTURE_BELT_END_DISCHARGE environment=singleplayer, fullyClearCenterX=2.0481031699999988E7, before={ClientBeltState[localPlayerPosition=(2.04810325E7, 129.8125, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=true, tracking=true]}, after={ClientBeltState[localPlayerPosition=(2.0481031695833318E7, 129.75, 2.048103335E7), speed=32.0, controller=true, passenger=false, contact=false, tr...
+[09:21:04] [Test thread/INFO] (Minecraft) [STDOUT]: AERONAUTICS_NON_PLAYER_ENTITY_SYNC environment=singleplayer, expected=(2.04810315E7, 129.75, 2.04810335E7), client=(2.04810315E7, 130.16666666666669, 2.04810335E7), server=(2.04810315E7, 129.75, 2.04810335E7)
+BUILD SUCCESSFUL in 2m 3s
+37 actionable tasks: 7 executed, 30 up-to-date

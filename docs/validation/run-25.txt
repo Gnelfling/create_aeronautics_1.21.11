@@ -1,0 +1,16 @@
+Alternate server run at -PtestOrigin=30000
+Selected console lines. Long lines end in three dots.
+
+> Task :aeronautics:runGameTest
+[17:21:05] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.3
+[17:21:07] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:21:20] [main/INFO] (Minecraft) Loaded 3538 recipes
+[17:21:20] [main/INFO] (Minecraft) Loaded 2872 advancements
+[2026-12-15T17:21:21.245550947Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:21:21.565501592Z] [INFO] (sable_rapier) Rapier scene initialized
+[2026-12-15T17:21:21.605281130Z] [INFO] (sable_rapier) Rapier scene initialized
+[17:21:23] [Yggdrasil Key Fetcher/ERROR] (Minecraft) Failed to request yggdrasil public key
+[17:21:31] [Server thread/INFO] (Minecraft) ========= 83 GAME TESTS COMPLETE IN 9.435 s ======================
+[17:21:31] [Server thread/INFO] (Minecraft) All 83 required tests passed :)
+BUILD SUCCESSFUL in 29s
+22 actionable tasks: 3 executed, 19 up-to-date

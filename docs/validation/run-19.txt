@@ -1,0 +1,12 @@
+Production two-client comparison on loopback
+Selected console lines. Long lines end in three dots.
+
+> Task :build4In1Jar UP-TO-DATE
+> Task :aeronautics:prepareMultiplayerTest
+BUILD SUCCESSFUL in 2s
+30 actionable tasks: 1 executed, 29 up-to-date
+[09:24:11] [Server thread/INFO]: AERONAUTICS_TWO_PLAYERS_OK b4b74834-4ab6-4f2a-9509-e12749772fee
+[09:24:10] [Render thread/INFO]: Observer A matched b4b74834-4ab6-4f2a-9509-e12749772fee drop=89.9470100402832 error=2.5488094682211634E-4
+[09:24:11] [Render thread/INFO]: AERONAUTICS_OBSERVER_A_OK b4b74834-4ab6-4f2a-9509-e12749772fee
+[09:24:10] [Render thread/INFO]: Observer B matched b4b74834-4ab6-4f2a-9509-e12749772fee drop=89.87825775146484 error=2.5488094682211634E-4
+[09:24:11] [Render thread/INFO]: AERONAUTICS_OBSERVER_B_OK b4b74834-4ab6-4f2a-9509-e12749772fee

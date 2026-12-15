@@ -1,0 +1,14 @@
+Component persistence before slot codec fix
+[08:59:09] [Server thread/ERROR] (Minecraft) aeronautics-gametest:vehicle_game_tests_wheel_mount_preserves_tire_component failed at 11858790, -59, -12935492! Tire changed after load on tick 0
+
+Shutdown before save fix
+java.lang.RuntimeException: Body has been removed
+
+Stale kinetic graph on assembly
+[09:07:27] [Server thread/INFO] (Minecraft) [STDOUT]: ROTOR 1 motor=-256.0/-256.0 source=BlockPos{x=-128781, y=-54, z=-14552702} plot=BlockPos{x=20481032, y=128, z=20483080} stress=false rotor=-256.0/-256.0 y=-53.10786437988281 thrust=-0.0
+[09:07:27] [Server thread/INFO] (Minecraft) [STDOUT]: ROTOR 2 motor=-256.0/-256.0 source=null plot=BlockPos{x=20481032, y=128, z=20483080} stress=false rotor=0.0/0.0 y=-53.14936065673828 thrust=57.60000228881836
+[09:07:27] [Server thread/ERROR] (Minecraft) aeronautics-gametest:vehicle_game_tests_create_motor_lifts_assembled_rotor failed at -128784, -59, -14552706! Rotor lift failed. dy=-0.00299835205078125 vy=-1.5397204160690308 rpm=0.0 thrust=5.919533371925354 on tick 16
+
+Kinetic fix and unresolved far-coordinate result
+[09:08:48] [Server thread/INFO] (Minecraft) [STDOUT]: ROTOR 16 motor=-256.0/-256.0 source=BlockPos{x=20481032, y=128, z=20485128} plot=BlockPos{x=20481032, y=128, z=20485128} stress=false rotor=-256.0/-256.0 y=-45.07944107055664 thrust=51.14470355676547
+[09:08:48] [Server thread/ERROR] (Minecraft) aeronautics-gametest:vehicle_game_tests_driven_wheels_accelerate_on_solid_ground failed at -12872777, -59, -1186873! No traction. dz=0.0 velocity=( 0.000E+0 -5.673E-2  3.894E+0) on tick 9

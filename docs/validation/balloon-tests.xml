@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.BalloonImpulseTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:15:35.715Z" hostname="redacted" time="0.056">
+  <properties/>
+  <testcase name="producesUpwardImpulseWithCorrectMomentArm()" classname="dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.BalloonImpulseTest" time="0.025"/>
+  <testcase name="splittingTimeStepPreservesTotalImpulse()" classname="dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.BalloonImpulseTest" time="0.001"/>
+  <testcase name="pressureGradientAndCapacityAffectTorqueOnly()" classname="dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.BalloonImpulseTest" time="0.001"/>
+  <testcase name="invalidInputsClearReusedBuffers()" classname="dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.BalloonImpulseTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+Clean build with --no-build-cache, local presentation inputs and two JNI scenes
+Selected console lines. Long lines end in three dots.
+
+> Task :aeronautics:test
+> Task :testRapier
+Rapier archive [sable_rapier_aarch64_linux.so, sable_rapier_aarch64_macos.dylib, sable_rapier_aarch64_windows.dll, sable_rapier_x86_64_linux.so, sable_rapier_x86_64_macos.dylib, sable_rapier_x86_64_windows.dll]
+[2026-12-15T09:15:53.739659906Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 0 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+[2026-12-15T09:15:53.744403678Z] [INFO] (sable_rapier) Rapier scene initialized
+sable_rapier_x86_64_linux.so scene 1 after 1s: [0.0, 4.984375476837158, 0.0, 0.0, 0.0, 0.0, 1.0]
+> Task :build4In1Jar
+BUILD SUCCESSFUL in 57s
+45 actionable tasks: 41 executed, 4 up-to-date
