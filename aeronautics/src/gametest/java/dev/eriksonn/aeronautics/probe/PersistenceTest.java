@@ -33,6 +33,7 @@ public final class PersistenceTest implements ModInitializer {
     private boolean reload;
 
     @Override public void onInitialize() {
+        if (System.getProperty("aeronautics.disposable") == null || System.getProperty("aeronautics.multiplayer") != null) return;
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             try {
                 check(server);

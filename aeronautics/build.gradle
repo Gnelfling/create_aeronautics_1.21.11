@@ -190,3 +190,28 @@ def worldId = UUID.randomUUID().toString()
         }
     }
 }
+
+// Resolve the same production classpaths as Loom. A supervisor starts all three JVMs
+// together, using independent game directories and no development classpath.
+tasks.register('prepareMultiplayerTest') {
+    group = 'verification'
+    dependsOn(productionBundle, probeJar, 'downloadAssets')
+    doLast {
+        def client = tasks.named('runProductionClientSmoke').get()
+        def server = tasks.named('runProductionServerSmoke').get()
+        def target = layout.buildDirectory.file('multiplayer/launch.json').get().asFile
+        target.parentFile.mkdirs()
+        target.text = groovy.json.JsonOutput.toJson([
+                java: client.javaLauncher.get().executablePath.asFile.absolutePath,
+                mods: files(client.mods, probeJar).asPath,
+                client: client.classpath.asPath,
+                clientMain: client.mainClass.get(),
+                server: server.classpath.asPath,
+                serverMain: server.mainClass.get(),
+                assets: client.assetsDir.get().asFile.absolutePath,
+                index: client.assetsIndex.get(),
+                minecraft: server.minecraftVersion.get(),
+                loader: server.loaderVersion.get()
+        ])
+    }
+}

@@ -36,6 +36,7 @@ python3 tools/prepare.py
 ./gradlew -PvanillaClientGameTest=true clean build build4In1Jar testRapier
 ./gradlew -PvanillaClientGameTest=true :aeronautics:runGameTest
 python3 tools/distribution.py
+python3 tools/test_distribution.py -v
 ```
 
 Use a fresh checkout for the asset-free workflow. The preparation script never deletes existing local assets. If the upstream stops serving the historical commit, use the --source option of tools/prepare.py with a local Git clone containing that commit. Keep that checkout for rebuilds.
@@ -66,6 +67,16 @@ Run these separately after preparing inputs. Use a normal desktop for client tes
 ```
 
 The first command starts one smoke server and three successive test processes for save, reload/disassembly, and verification. Each sequence uses a new random world name. Client tests create their own worlds. Capture logs under aeronautics/build before running clean. For the server suite choose another grid origin with `-PtestOrigin=4096`. The default is 1024 on both horizontal axes. Rendering tests with the optional mods use the runClientGameTest task without -PvanillaClientGameTest=true.
+
+### Two-client production test on Linux
+
+After staging authorized inputs, use a Linux desktop or install Xvfb, xauth and Mesa. The following runs the production mod set on a new loopback-only server and two separate graphical clients. Run one copy at a time. It needs enough memory for three Java processes and Gradle.
+
+```sh
+LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 ALSOFT_DRIVERS=null xvfb-run -a -s "-screen 0 1280x800x24" python3 tools/multiplayer.py
+```
+
+Both test players must receive the same moving structure with its barrel and redstone, observe at least three blocks of motion and agree with the server's landing position within 0.25 blocks. Both must see disassembly, the restored blocks and zero remaining bodies. The test uses normal Sable network packets for the observations. Files in aeronautics/build/multiplayer coordinate the start and verification phases and retain the logs. The test add-on stays outside the gameplay build.
 
 ## Licensing and attribution
 
