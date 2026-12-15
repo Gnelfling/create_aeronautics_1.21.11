@@ -1,0 +1,2 @@
+573bc33b2c5a4057fe0ac0eb252f8d1c5fbf032f52797c67f91863c9365e15aa  create-aeronautics-4in1-fabric-1.21.11-1.0.0-alpha.2.jar
+ab2630c8bb43c2abee3a1f16c0cf07a00c31e54927fabe86bc06c04038741435  Aeronautics-Fabric-1.21.11-alpha.2-setup.zip

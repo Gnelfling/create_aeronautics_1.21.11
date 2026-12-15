@@ -1,0 +1,33 @@
+name: Publish verified Fabric alpha 2
+on:
+  push:
+    branches: [releases/alpha-2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check tested release and upload to the source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          kit=Aeronautics-Fabric-1.21.11-alpha.2-setup.zip
+          jar=create-aeronautics-4in1-fabric-1.21.11-1.0.0-alpha.2.jar
+          tag=v1.0.0-alpha.2-mc1.21.11
+          echo "ab2630c8bb43c2abee3a1f16c0cf07a00c31e54927fabe86bc06c04038741435  $kit" | sha256sum -c -
+          unzip -p "$kit" 'create-aeronautics-4in1-*.jar' > "$jar"
+          echo "573bc33b2c5a4057fe0ac0eb252f8d1c5fbf032f52797c67f91863c9365e15aa  $jar" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false \
+            --target 5882d35c0ceea1c885834f4c55b5ccedfa048108 \
+            --title "Unofficial Aeronautics alpha 2 for Fabric 1.21.11" \
+            --notes-file README.md "$kit" "$jar" SHA256SUMS.txt
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" -D verified
+          cd verified
+          sha256sum -c ../SHA256SUMS.txt
