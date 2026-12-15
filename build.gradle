@@ -8,22 +8,20 @@ version = mod_version
 
 allprojects {
     repositories {
-        mavenLocal()
         mavenCentral()
         maven { url = 'https://maven.fabricmc.net/' }
         maven { url = 'https://maven.ryanhcode.dev/releases' }
-        maven { url = 'https://maven.ryanhcode.dev/snapshots' }
         maven { url = 'https://maven.createmod.net' }
         maven { url = 'https://mvn.devos.one/snapshots' }
         maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
         maven { url = 'https://maven.blamejared.com/' }
-        maven { url = 'https://oss.zurrtum.com' }
 
         exclusiveContent {
             forRepository {
                 maven {
                     name = 'Modrinth'
-                    url = 'https://api.modrinth.com/maven'
+                    url = rootProject.file('local/maven').toURI()
+                    metadataSources { artifact() }
                 }
             }
             filter { includeGroup 'maven.modrinth' }
@@ -102,5 +100,21 @@ tasks.register('build4In1Jar', Jar) {
             into 'META-INF/jars'
             rename { "${moduleName}.jar" }
         }
+    }
+}
+
+// Keep the JNI smoke harness separate from the real Sable class loader.
+configurations { nativeTestReader }
+dependencies { nativeTestReader 'at.yawk.lz4:lz4-java:1.11.0' }
+tasks.register('testRapier', Exec) {
+    group = 'verification'
+    def archive = file('sable/src/main/resources/natives/sable_rapier/sable_rapier_binaries.zip.l4z')
+    inputs.files(archive, file('tools/native/Rapier3D.java'))
+    doFirst {
+        def digest = java.security.MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
+        if (digest != '427caa80b6b7d365703c3196b20aa29097ebf7fe5a61e20ed8c57b2a71ba0401')
+            throw new GradleException('Unexpected Rapier binary archive')
+        commandLine new File(System.getProperty('java.home'), 'bin/java'),
+                '-cp', configurations.nativeTestReader.asPath, 'tools/native/Rapier3D.java', archive
     }
 }

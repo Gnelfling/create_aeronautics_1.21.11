@@ -1,0 +1,52 @@
+{
+  "create-fly": {
+    "version": "1.21.11-6.0.9-5",
+    "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/fn0H9rSj/create-fly-1.21.11-6.0.9-5.jar",
+    "sha512": "c6cea5fa765ed8901cbb1ea83d9f58ffcdf99ff70e0912bbfb6ef3cca7c253b4257cbca6e0fc9bcf123a003ea3ea8f9a3654326bc1e243bbcb34a9af47fcc92b"
+  },
+  "cc-tweaked": {
+    "version": "1.117.1",
+    "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/IikPYYtH/cc-tweaked-1.21.11-fabric-1.117.1.jar",
+    "sha512": "ff0a4fbbb45607c9bcdf1661064eda237a3b0813de0b76cb39111f843120f218c054d68f5d12e8083fc920a2c1751925631953465d408bc22ec2f7f41a6b0866"
+  },
+  "jei": {
+    "version": "27.44.0.104",
+    "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/EBKA0ETW/jei-1.21.11-fabric-27.44.0.104.jar",
+    "sha512": "fd352efb33133ca6384253dee986d5cd37c2a5b051ec9def8bca7ffbe6f3f8370709a1bfa6a6917ebad5b8289ca76d4da63d4e4df6bad8b557273b50fc5f021c"
+  },
+  "explorers-compass": {
+    "version": "1.21.11-2.5.1-fabric",
+    "url": "https://cdn.modrinth.com/data/RV1qfVQ8/versions/aS4au8gn/ExplorersCompass-1.21.11-2.5.1-fabric.jar",
+    "sha512": "86771761605af0841f3277a4150847552266be1ffeb95544b4ae7d0137d864ba6cc8e8e74ea23c4b930e5c2bdfa0c73702ea3b1b7f67f3c5391864cf18d1e664"
+  },
+  "natures-compass": {
+    "version": "1.21.11-2.5.0-fabric",
+    "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/7w8oJxSS/NaturesCompass-1.21.11-2.5.0-fabric.jar",
+    "sha512": "2cbf53044dcc0564da8098bbbc96e3c0dd49781f020a629642fe5345e1b2b2718ab61ba0bd50f631bae4b13081ee767a2fed29667f7793b44ba2eeed56799cb8"
+  },
+  "scalablelux": {
+    "version": "0.1.6+fabric.c25518a",
+    "url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/PV9KcrYQ/ScalableLux-0.1.6%2Bfabric.c25518a-all.jar",
+    "sha512": "729515c1e75cf8d9cd704f12b3487ddb9664cf9928e7b85b12289c8fbbc7ed82d0211e1851375cbd5b385820b4fedbc3f617038fff5e30b302047b0937042ae7"
+  },
+  "sodium": {
+    "version": "mc1.21.11-0.8.14-fabric",
+    "url": "https://cdn.modrinth.com/data/AANobbMI/versions/rkdTcxoT/sodium-fabric-0.8.14%2Bmc1.21.11.jar",
+    "sha512": "04c43f9e8534b87a52c42ffd51b0e344d4ef92dc9cc52da33d13af6a18bf74b05380d2027f1e0db982698d0aff274c42741c1e21b313b0cd75ed3af005fc98d9"
+  },
+  "iris": {
+    "version": "1.10.8+1.21.11-fabric",
+    "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/ka9PDlsN/iris-fabric-1.10.8%2Bmc1.21.11.jar",
+    "sha512": "f0cad4b6af593b6fc25738c4ef5a2b346125f9693d25a0d486858e54798d2ea87b24d1497e1bb4391729d7d9e490f42771f7fb468d4e1420e372d8643f9e2055"
+  },
+  "entityculling": {
+    "version": "CFBkR8Vm",
+    "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/CFBkR8Vm/entityculling-fabric-1.11.2-mc1.21.11.jar",
+    "sha512": "bb73145270e645c95a285fd01ce174f8f4b53e22c688e87d1a989f9afdf4e740ca3cb3984e23441ced8097c67e4e01f48d348d516b0903f756751d5c28e6de47"
+  },
+  "fabric-api": {
+    "version": "0.141.6+1.21.11",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/6qAuTtLR/fabric-api-0.141.6%2B1.21.11.jar",
+    "sha512": "852d3682c4f353fd0ca86546af8578513e8bcf628377fa9d49c556bc59c5024c69ab56c92fc6dfba11fed19e4316a3f5636e7e07fd3d96f7043b531aef59b637"
+  }
+}
