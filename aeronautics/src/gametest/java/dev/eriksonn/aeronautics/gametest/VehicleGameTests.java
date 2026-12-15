@@ -11,6 +11,8 @@ import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.simulated_team.simulated.util.SimAssemblyHelper;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import dev.simulated_team.simulated.multiloader.inventory.ItemInfoWrapper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -77,13 +79,28 @@ public final class VehicleGameTests {
         var properties = tire.get(OffroadDataComponents.TIRE);
         helper.assertTrue(properties != null && properties.radius() > 0, Component.literal("No tire radius"));
         var inventory = mount.getInventory();
-        inventory.setItem(0, tire);
+        var name = Component.literal("Left front");
+        var plain = ItemInfoWrapper.generateFromStack(tire);
+        tire.set(DataComponents.CUSTOM_NAME, name);
+        helper.assertTrue(inventory.insertSlot(tire, 0, true).isEmpty() && inventory.isEmpty(),
+                Component.literal("Simulated insert mutated inventory"));
+        helper.assertTrue(inventory.insertSlot(tire, 1, false).getCount() == 1 && inventory.isEmpty(),
+                Component.literal("Invalid slot accepted a tire"));
+        helper.assertTrue(inventory.insertSlot(tire, 0, false).isEmpty(),
+                Component.literal("Tire insert failed"));
+        helper.assertTrue(inventory.extractGeneral(plain, 1, false) == 0,
+                Component.literal("Extraction ignored custom components"));
         var registry = helper.getLevel().registryAccess();
         var data = inventory.write(registry);
         inventory.clearContent();
         inventory.read(registry, data);
         helper.assertTrue(properties.equals(mount.getHeldItem().get(OffroadDataComponents.TIRE))
+                && name.equals(mount.getHeldItem().get(DataComponents.CUSTOM_NAME))
                 && mount.getHeldItem().getCount() == 1, Component.literal("Tire changed after load"));
+        helper.assertTrue(inventory.extractSlot(0, 2, true).getCount() == 1 && !inventory.isEmpty(),
+                Component.literal("Simulated extract changed inventory"));
+        helper.assertTrue(inventory.extractSlot(0, 2, false).getCount() == 1
+                && inventory.extractSlot(0, 1, false).isEmpty(), Component.literal("Tire duplicated"));
         helper.succeed();
     }
 }

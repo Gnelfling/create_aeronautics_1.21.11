@@ -29,6 +29,7 @@ public abstract class SingleSlotContainer implements AbstractContainer {
 
     @Override
     public ItemStack insertSlot(final ItemStack stack, final int slot, final boolean simulate) {
+        if (slot != 0) return stack;
         final int inserted = this.commonInsert(ItemInfoWrapper.generateFromStack(stack), this.slot, stack.getCount(), simulate);
         if (inserted > 0) {
             final ItemStack copied = stack.copy();

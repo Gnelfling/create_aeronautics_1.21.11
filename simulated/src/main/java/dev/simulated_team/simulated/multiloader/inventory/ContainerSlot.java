@@ -2,6 +2,7 @@ package dev.simulated_team.simulated.multiloader.inventory;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,49 +45,27 @@ public class ContainerSlot implements NBTSerializable, SlotAccess {
     }
 
     public int insertStack(final ItemInfoWrapper info, final int maxAmount, final boolean simulate) {
-        //Make sure the incoming item is valid to be inserted into this slot, and the held item is either empty or the same item
-        if (this.canInsert(info) && (this.getStack().isEmpty() || this.getStack().getItem() == info.type())) {
-            //Add max stack size limitation
-            final int insertedAmount = Math.min(Math.min(this.parent.getMaxStackSize(), info.type().getDefaultMaxStackSize()) - this.getStack().getCount(), maxAmount);
-
-            //set the current stack in this slot if this isn't a simulated action
-            if (!simulate && insertedAmount > 0) {
-                ItemStack newstack = this.getStack().copy();
-                if (newstack.isEmpty()) {
-                    newstack = ItemInfoWrapper.generateFromInfo(info);
-
-                    newstack.setCount(insertedAmount);
-                } else {
-                    newstack.grow(insertedAmount);
-                }
-
-                this.setStack(newstack);
-            }
-
-            return insertedAmount;
+        if (maxAmount <= 0 || info == null || !this.canInsert(info)) return 0;
+        final ItemStack incoming = ItemInfoWrapper.generateFromInfo(info);
+        if (incoming.isEmpty() || (!stack.isEmpty() && !ItemStack.isSameItemSameComponents(stack, incoming))) {
+            return 0;
         }
-
-        return 0;
+        final int space = Math.min(parent.getMaxStackSize(), incoming.getMaxStackSize()) - stack.getCount();
+        final int inserted = Math.max(0, Math.min(space, maxAmount));
+        if (!simulate && inserted > 0) {
+            this.setStack(incoming.copyWithCount(stack.getCount() + inserted));
+        }
+        return inserted;
     }
 
     public int extractStack(final ItemInfoWrapper info, final int maxAmount, final boolean simulate) {
-        if (this.canExtract() && !this.getStack().isEmpty()) {
-            if (info != null && this.getStack().getItem() != info.type()) {
-                return 0;
-            }
-
-            final int extracted = Math.min(this.getStack().getCount(), maxAmount);
-            if (!simulate && extracted > 0) {
-                final ItemStack newStack = this.getStack().copy();
-                newStack.shrink(extracted);
-
-                this.setStack(newStack);
-            }
-
-            return extracted;
+        if (maxAmount <= 0 || stack.isEmpty() || !this.canExtract()) return 0;
+        if (info != null && !ItemStack.isSameItemSameComponents(stack, ItemInfoWrapper.generateFromInfo(info))) {
+            return 0;
         }
-
-        return 0;
+        final int extracted = Math.min(stack.getCount(), maxAmount);
+        if (!simulate) this.setStack(stack.copyWithCount(stack.getCount() - extracted));
+        return extracted;
     }
 
     public void shrink(final long amountToShrink) {
@@ -163,7 +142,7 @@ public class ContainerSlot implements NBTSerializable, SlotAccess {
 
         slotTag.putInt("index", this.getIndex());
         if (!this.getStack().isEmpty()) {
-            slotTag.put("item", new CompoundTag());
+            slotTag.store("item", ItemStack.CODEC, provider.createSerializationContext(NbtOps.INSTANCE), stack);
         }
 
         return slotTag;
@@ -171,12 +150,9 @@ public class ContainerSlot implements NBTSerializable, SlotAccess {
 
     @Override
     public void read(final HolderLookup.Provider provider, final CompoundTag nbt) {
-        this.stack = ItemStack.EMPTY;
-
-        if (nbt.contains("item")) {
-            this.stack = ItemStack.EMPTY;
-        }
-
+        // Loading must not fire transfer callbacks or send packets for half-loaded blocks.
+        this.stack = nbt.read("item", ItemStack.CODEC, provider.createSerializationContext(NbtOps.INSTANCE))
+                .orElse(ItemStack.EMPTY);
         this.type = this.stack.getItem();
     }
 }
