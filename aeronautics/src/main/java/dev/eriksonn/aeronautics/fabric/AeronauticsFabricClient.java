@@ -56,6 +56,7 @@ public final class AeronauticsFabricClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> AeronauticsClientEvents.clientLevelTick(true));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (Boolean.getBoolean("aeronautics.productionSmokeTest")
+                    && client.isGameLoadFinished() && client.getOverlay() == null && client.screen != null
                     && PRODUCTION_SMOKE_TICKS.incrementAndGet() == PRODUCTION_SMOKE_REQUIRED_TICKS) {
                 // Create normally loads this only after joining a world. Exercise its mixins in production too.
                 PlacementClient.tick(client);

@@ -76,6 +76,17 @@ public final class PersistenceTest implements ModInitializer {
             expected = body.getUniqueId();
             Files.writeString(checkpoint, expected.toString());
         }
+        if (Boolean.getBoolean("aeronautics.verify")) {
+            if (ticks < 60) return;
+            require(bodies.getSubLevel(expected) == null && bodies.getLoadedCount() == 0,
+                    "Disassembled body reappeared after restart");
+            checkCargo(level, START.east(3));
+            require(level.isEmptyBlock(START), "Original barrel reappeared");
+            level.setChunkForced(0, 0, false);
+            LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_VERIFY_OK {}", expected);
+            server.halt(false);
+            return;
+        }
         if (ticks > 200) throw new IllegalStateException("Body never reloaded: " + expected);
         if (ticks < 20 || !(bodies.getSubLevel(expected) instanceof ServerSubLevel body)) return;
         BlockPos plot = body.getPlot().getCenterBlock();

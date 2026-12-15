@@ -55,6 +55,7 @@
     "world_presets.WorldTabMixin"
   ],
   "mixins": [
+    "storage.SubLevelSaveMixin",
     "aabb.AABBMixin",
     "accessor.BlockBehaviourAccessor",
     "accessor.ContraptionAccessor",

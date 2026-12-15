@@ -26,6 +26,12 @@ dependencies {
 }
 
 def productionBundle = rootProject.tasks.named('build4In1Jar')
+// Optional smoke validation of the shareable artifact paired with its local inputs.
+def productionMods = providers.gradleProperty("splitBundle").isPresent()
+        ? files(rootProject.file("dist/aeronautics-unofficial-${project.version}.jar"),
+                rootProject.file("local/aeronautics-local-${project.version}.jar"))
+        : productionBundle
+def smokeTimeout = java.time.Duration.ofMinutes(5)
 def productionSmokeJvmArgs = [
         '-Daeronautics.productionSmokeTest=true',
         '-Xmx3G'
@@ -56,7 +62,8 @@ tasks.register('runProductionServerSmoke', ServerProductionRunTask) {
     group = 'verification'
     description = 'Starts a dedicated server with the packaged four-in-one JAR, then exits cleanly.'
     dependsOn(productionBundle)
-    mods.setFrom(productionBundle, configurations.productionRuntimeMods)
+    timeout = smokeTimeout
+    mods.setFrom(productionMods, configurations.productionRuntimeMods)
     runDir.set(layout.buildDirectory.dir('production-smoke/server'))
     jvmArgs.addAll(productionSmokeJvmArgs)
 
@@ -78,12 +85,14 @@ tasks.register('runProductionClientSmoke', ClientProductionRunTask) {
     group = 'verification'
     description = 'Starts a client with the packaged four-in-one JAR, verifies a stable render loop, then exits.'
     dependsOn(productionBundle)
-    mods.setFrom(productionBundle, configurations.productionRuntimeMods)
+    timeout = smokeTimeout
+    mods.setFrom(productionMods, configurations.productionRuntimeMods)
     runDir.set(layout.buildDirectory.dir('production-smoke/client'))
     jvmArgs.addAll(productionSmokeJvmArgs)
     doFirst { prepareProductionSmokeRun(delegate) }
     doLast {
         requireProductionSmokeMarker(delegate, 'AERONAUTICS_PRODUCTION_CLIENT_SMOKE_OK', [
+                '[Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key',
                 'Failed to fetch user properties',
                 'Failed to fetch Realms feature flags',
                 'Error while loading the narrator'
@@ -150,16 +159,19 @@ def probeJar = tasks.register('probeJar', net.fabricmc.loom.task.RemapJarTask) {
 }
 
 def worldId = UUID.randomUUID().toString()
-['Save', 'Reload'].each { phase ->
+['Save', 'Reload', 'Verify'].each { phase ->
     tasks.register("runProduction${phase}", ServerProductionRunTask) {
         group = 'verification'
+        timeout = smokeTimeout
         dependsOn(productionBundle, probeJar)
+        if (phase == 'Verify') dependsOn('runProductionReload')
         if (phase == 'Reload') dependsOn('runProductionSave')
         mustRunAfter('runProductionServerSmoke')
-        mods.setFrom(productionBundle, probeJar, configurations.productionRuntimeMods)
+        mods.setFrom(productionMods, probeJar, configurations.productionRuntimeMods)
         runDir.set(layout.buildDirectory.dir('production-smoke/server'))
         jvmArgs.addAll(['-Xmx2G', "-Daeronautics.disposable=${worldId}".toString(),
-                        "-Daeronautics.reload=${phase == 'Reload'}".toString()])
+                        "-Daeronautics.reload=${phase != 'Save'}".toString(),
+                        "-Daeronautics.verify=${phase == 'Verify'}".toString()])
         doFirst {
             prepareProductionSmokeRun(delegate)
             def dir = runDir.get().asFile
