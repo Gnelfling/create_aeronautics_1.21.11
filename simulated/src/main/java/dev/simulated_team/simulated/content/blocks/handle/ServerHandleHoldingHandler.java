@@ -5,7 +5,7 @@ import dev.simulated_team.simulated.network.packets.handle.ClientboundPlayersHol
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
-import com.zurrtum.create.catnip.platform.CatnipServices;
+import dev.aeronautics_port.internal.create.catnip.platform.CatnipServices;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.Map;

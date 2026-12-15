@@ -1,7 +1,7 @@
 package dev.simulated_team.simulated.content.blocks.steering_wheel;
 
 import com.zurrtum.create.content.redstone.thresholdSwitch.ThresholdSwitchBlock;
-import com.zurrtum.create.foundation.data.SpecialBlockStateGen;
+import dev.aeronautics_port.internal.create.foundation.data.SpecialBlockStateGen;
 import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
 import dev.simulated_team.simulated.Simulated;

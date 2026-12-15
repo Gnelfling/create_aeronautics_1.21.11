@@ -37,6 +37,91 @@ def configureModProject(Project project, String modName) {
     project.version = modProps.getProperty('mod_version') ?: modProps.getProperty('version') ?: rootProject.findProperty('mod_version')
     project.group = modProps.group
     project.description = modProps.description
+
+    // Mixin 0.17's legacy annotation processor emits a single-match quantifier ({,1})
+    // on FIELD selectors, which hides ordinal >= 1 occurrences from @At/@WrapOperation.
+    project.afterEvaluate {
+        project.tasks.named('compileJava') {
+            doLast {
+                def refmap = project.layout.buildDirectory.file("classes/java/main/${modName}.refmap.json").get().asFile
+                if (refmap.isFile()) {
+                    def original = refmap.getText('UTF-8')
+                    def cleaned = original.replace('{,1}:', ':')
+                    if (cleaned != original) {
+                        refmap.setText(cleaned, 'UTF-8')
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Mod interfaces whose method names collide with remapped Minecraft superclass methods
+// (e.g. BlockEntityPropeller.getLevel vs BlockEntity.method_10997) keep their unmapped
+// name in the interface JAR while TinyRemapper remaps the superclass method. Inject
+// synthetic bridge methods on the implementing classes after remapping.
+ext.injectRemapBridges = { File jarFile, Map<String, List<Map<String, String>>> bridges ->
+    def entries = new LinkedHashMap<String, byte[]>()
+    new java.util.zip.ZipInputStream(jarFile.newInputStream()).withCloseable { zis ->
+        java.util.zip.ZipEntry e
+        while ((e = zis.nextEntry) != null) {
+            if (!e.isDirectory()) {
+                entries[e.name] = zis.readAllBytes()
+            }
+        }
+    }
+    bridges.each { String entryName, List<Map<String, String>> specs ->
+        byte[] raw = entries[entryName]
+        if (raw == null) {
+            throw new GradleException("Missing class ${entryName} in ${jarFile}")
+        }
+        def reader = new org.objectweb.asm.ClassReader(raw)
+        def existing = new HashSet<String>()
+        def writer = new org.objectweb.asm.ClassWriter(reader, org.objectweb.asm.ClassWriter.COMPUTE_MAXS)
+        def visitor = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, writer) {
+            @Override
+            org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String desc,
+                                                         String sig, String[] exceptions) {
+                existing.add(name + desc)
+                return super.visitMethod(access, name, desc, sig, exceptions)
+            }
+
+            @Override
+            void visitEnd() {
+                for (Map<String, String> spec : specs) {
+                    if (!existing.contains(spec.get('name') + spec.get('desc'))) {
+                        def mv = writer.visitMethod(
+                                org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_BRIDGE | org.objectweb.asm.Opcodes.ACC_SYNTHETIC,
+                                spec.get('name'), spec.get('desc'), null, null)
+                        mv.visitCode()
+                        mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 0)
+                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,
+                                spec.get('targetOwner'), spec.get('targetName'), spec.get('desc'), false)
+                        mv.visitInsn(org.objectweb.asm.Opcodes.ARETURN)
+                        mv.visitMaxs(1, 1)
+                        mv.visitEnd()
+                    }
+                }
+                super.visitEnd()
+            }
+        }
+        reader.accept(visitor, 0)
+        entries[entryName] = writer.toByteArray()
+    }
+    def temp = new File(jarFile.parentFile, jarFile.name + '.tmp')
+    new java.util.zip.ZipOutputStream(temp.newOutputStream()).withCloseable { zos ->
+        entries.each { String name, byte[] bytes ->
+            def ze = new java.util.zip.ZipEntry(name)
+            ze.setTime(0L)
+            zos.putNextEntry(ze)
+            zos.write(bytes)
+            zos.closeEntry()
+        }
+    }
+    if (!jarFile.delete() || !temp.renameTo(jarFile)) {
+        java.nio.file.Files.move(temp.toPath(), jarFile.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
 }
 
 configureModProject(project(':sable'), 'sable')

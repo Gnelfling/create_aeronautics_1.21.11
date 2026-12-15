@@ -2,7 +2,7 @@ package dev.simulated_team.simulated.index;
 
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
-import com.zurrtum.create.foundation.data.CreateRegistrate;
+import dev.aeronautics_port.internal.create.foundation.data.CreateRegistrate;
 import dev.aeronautics_port.internal.registrate.Registrate;
 import dev.aeronautics_port.internal.registrate.builders.ItemBuilder;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateRecipeProvider;

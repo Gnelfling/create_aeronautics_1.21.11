@@ -184,16 +184,62 @@ tasks.named('jar', Jar) {
 }
 
 // Compile the pinned Registrate fork and its Create adapters in isolation. An unrelated
-// mod may export the same original classes with a different NonNullSupplier ABI.
+// mod (such as Steam 'n' Rails) may export the same original classes with a different ABI.
 def vendorRoot = file('src/main/java/com').toPath()
+def createAdapterRoot = file('src/main/java/com/zurrtum').toPath()
+def adapterNames = fileTree('src/main/java/com/zurrtum') { include '**/*.java' }.files.collect {
+    file('src/main/java').toPath().relativize(it.toPath()).toString().replace('\\', '/').replaceAll(/\.java$/, '').replace('/', '.')
+}.sort { a, b -> b.length() <=> a.length() ?: a <=> b }
+
 def privateRegistrate = tasks.register('privateRegistrate', Sync) {
+    inputs.file(project.buildFile)
+    inputs.property('adapterNames', adapterNames)
     from('src/main/java') { include 'com/**/*.java' }
     into layout.buildDirectory.dir('generated/privateRegistrate')
     filteringCharset = 'UTF-8'
-    filter { String line -> line.replace('com.tterrag.registrate', 'dev.aeronautics_port.internal.registrate') }
-    eachFile { f -> f.path = f.path.replace('com/tterrag/registrate/', 'dev/aeronautics_port/internal/registrate/') }
+    filter { String line ->
+        line = line.replace('com.tterrag.registrate', 'dev.aeronautics_port.internal.registrate')
+        if (line.contains(' = CreateRegistries.')) {
+            line = line.replace(' = CreateRegistries.', ' = com.zurrtum.create.api.registry.CreateRegistries.')
+        }
+        if (line == 'import io.github.fabricators_of_create.porting_lib.tags.Tags;') {
+            line = 'import dev.aeronautics_port.internal.create.AllTags;'
+        }
+        if (line.contains('Tags.Items.RODS_WOODEN')) {
+            line = line.replace('Tags.Items.RODS_WOODEN', 'AllTags.commonItemTag("rods/wooden")')
+        }
+        if (line.startsWith('package com.zurrtum.create')) {
+            line = line.replaceFirst('^package com\\.zurrtum\\.create', 'package dev.aeronautics_port.internal.create')
+        }
+        for (String key : adapterNames) {
+            if (line.contains(key)) {
+                line = line.replace(key, key.replace('com.zurrtum.create', 'dev.aeronautics_port.internal.create'))
+            }
+        }
+        return line
+    }
+    eachFile { f ->
+        f.path = f.path
+                .replace('com/tterrag/registrate/', 'dev/aeronautics_port/internal/registrate/')
+                .replace('com/zurrtum/create/', 'dev/aeronautics_port/internal/create/')
+    }
 }
 sourceSets.main.java {
     exclude { file -> file.file.toPath().startsWith(vendorRoot) }
     srcDir privateRegistrate
+}
+
+def registrateTagBridges = [
+        'dev/aeronautics_port/internal/registrate/providers/RegistrateTagsProvider$Impl.class': [
+                [name: 'contentsGetter', desc: '()Ljava/util/concurrent/CompletableFuture;', targetOwner: 'net/minecraft/class_2474', targetName: 'method_49662']
+        ],
+        'dev/aeronautics_port/internal/registrate/providers/RegistrateTagsProvider$IntrinsicImpl.class': [
+                [name: 'contentsGetter', desc: '()Ljava/util/concurrent/CompletableFuture;', targetOwner: 'net/minecraft/class_2474', targetName: 'method_49662']
+        ]
+]
+tasks.named('remapJar') {
+    inputs.property('registrateTagBridges', registrateTagBridges)
+    doLast {
+        rootProject.ext.injectRemapBridges(archiveFile.get().asFile, registrateTagBridges)
+    }
 }

@@ -75,17 +75,25 @@ def validate(data):
             seen.add(mod)
             if mod in MODS:
                 check(meta["depends"]["minecraft"] == "1.21.11", mod)
+                refmap = mod + ".refmap.json"
+                if refmap in z.namelist():
+                    check(b"{,1}:" not in z.read(refmap), refmap)
                 for side in ("main","client"):
                     for name in meta["entrypoints"][side]:
                         check(name.replace(".","/")+".class" in z.namelist(), name)
             if mod == "simulated":
                 check("dev/aeronautics_port/internal/registrate/util/nullness/NonNullSupplier.class" in z.namelist(), mod)
+                check("dev/aeronautics_port/internal/create/foundation/data/CreateRegistrate.class" in z.namelist(), mod)
             for n in z.namelist():
                 check(not n.startswith("assets/") and not n.endswith((".ogg",".png")) and
                       "/gametest/" not in n and "/probe/" not in n, n)
+                if mod in MODS and n.endswith(".class"):
+                    check(not n.startswith("com/zurrtum/create/"), n)
                 if n.endswith(".class"):
                     c = z.read(n)
                     check(b"com/tterrag/registrate" not in c and b"com.tterrag.registrate" not in c, n)
+                    check(b"com/zurrtum/create/foundation/data/CreateRegistrate" not in c
+                          and b"com.zurrtum.create.foundation.data.CreateRegistrate" not in c, n)
                 if n.endswith(".jar"):
                     check({"file":n} in meta.get("jars",[]), n)
                     visit(z.read(n))

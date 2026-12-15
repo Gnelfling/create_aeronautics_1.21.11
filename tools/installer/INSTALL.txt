@@ -1,6 +1,6 @@
-Unofficial Create Aeronautics alpha 2 for Minecraft Java 1.21.11
+Unofficial Create Aeronautics alpha 3 for Minecraft Java 1.21.11
 
-Extract the entire ZIP into a new folder. Use Java 21 and Fabric Loader 0.18.3.
+Extract the entire ZIP into a new folder. Use Java 21 and Fabric Loader 0.20.1.
 On Windows double-click Install-Windows.cmd. Only proceed with permission to use
 the original presentation assets. Linux or a terminal with Java 21 can run
 java -jar Install.jar --authorized-assets
@@ -10,6 +10,6 @@ Do not also copy Install.jar or add separate Registrate, Sable, Create, Energy,
 Simulated, Aeronautics, Offroad or older alpha files. Back up the entire server
 offline first. Keep real server authentication enabled. Use disposable worlds.
 
-The installer verifies the bundled mod, Fabric API 0.141.6+1.21.11, Create Fly
+The installer verifies the bundled mod, Fabric API 0.141.7+1.21.11, Create Fly
 1.21.11-6.0.9-5, Forge Config API Port 21.11.1 (Fabric), and pinned local assets.
 Keep the resource JAR local. No Gradle or compilation required.

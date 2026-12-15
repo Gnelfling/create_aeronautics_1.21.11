@@ -4,11 +4,11 @@ import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.api.behaviour.display.DisplaySource;
 import com.zurrtum.create.content.decoration.encasing.EncasingRegistry;
-import com.zurrtum.create.foundation.block.DyedBlockList;
+import dev.aeronautics_port.internal.create.foundation.block.DyedBlockList;
 import com.zurrtum.create.client.foundation.block.connected.SimpleCTBehaviour;
-import com.zurrtum.create.foundation.data.AssetLookup;
-import com.zurrtum.create.foundation.data.BlockStateGen;
-import com.zurrtum.create.foundation.data.SharedProperties;
+import dev.aeronautics_port.internal.create.foundation.data.AssetLookup;
+import dev.aeronautics_port.internal.create.foundation.data.BlockStateGen;
+import dev.aeronautics_port.internal.create.foundation.data.SharedProperties;
 import com.zurrtum.create.client.foundation.utility.DyeHelper;
 import dev.aeronautics_port.internal.registrate.builders.BlockBuilder;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateLangProvider;
@@ -61,8 +61,8 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import io.github.fabricators_of_create.porting_lib.models.generators.ConfiguredModel;
 
-import static com.zurrtum.create.foundation.data.ModelGen.customItemModel;
-import static com.zurrtum.create.foundation.data.TagGen.*;
+import static dev.aeronautics_port.internal.create.foundation.data.ModelGen.customItemModel;
+import static dev.aeronautics_port.internal.create.foundation.data.TagGen.*;
 
 public class AeroBlocks {
     private static final SimulatedRegistrate REGISTRATE = Aeronautics.getRegistrate();

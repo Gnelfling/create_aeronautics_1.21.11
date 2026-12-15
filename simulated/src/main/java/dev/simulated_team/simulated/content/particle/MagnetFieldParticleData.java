@@ -3,7 +3,7 @@ package dev.simulated_team.simulated.content.particle;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.zurrtum.create.foundation.particle.ICustomParticleDataWithSprite;
+import dev.aeronautics_port.internal.create.foundation.particle.ICustomParticleDataWithSprite;
 import dev.simulated_team.simulated.index.SimParticleTypes;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.particles.ParticleOptions;

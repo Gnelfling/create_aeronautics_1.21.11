@@ -15,11 +15,19 @@ BASE = ROOT / "aeronautics/build/multiplayer"
 
 
 def main():
-    if not os.environ.get("DISPLAY"):
+    is_windows = os.name == "nt"
+    if not is_windows and not os.environ.get("DISPLAY"):
         raise RuntimeError("Use a Linux desktop or xvfb-run -a")
-    subprocess.run([str(ROOT / "gradlew"), "--console=plain", "-PvanillaClientGameTest=true",
-                    *(["-PreleaseProfile"] if os.environ.get("AERO_RELEASE") else []),
-                    ":aeronautics:prepareMultiplayerTest"], cwd=ROOT, check=True)
+    gradlew = str(ROOT / ("gradlew.bat" if is_windows else "gradlew"))
+    gradle_args = [gradlew, "--console=plain", "-PvanillaClientGameTest=true"]
+    if os.environ.get("AERO_RELEASE"):
+        gradle_args.append("-PreleaseProfile")
+    if os.environ.get("AERO_EXTRA_MODS"):
+        gradle_args.append("-PextraProductionMods=" + os.environ["AERO_EXTRA_MODS"])
+    if os.environ.get("AERO_EXTRAS_FIRST"):
+        gradle_args.append("-PextrasFirst=true")
+    gradle_args.append(":aeronautics:prepareMultiplayerTest")
+    subprocess.run(gradle_args, cwd=ROOT, check=True)
     launch = json.loads((BASE / "launch.json").read_text())
     if launch["minecraft"] != "1.21.11":
         raise ValueError("Wrong game version")

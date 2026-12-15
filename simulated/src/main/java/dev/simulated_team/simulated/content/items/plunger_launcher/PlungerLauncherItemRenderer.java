@@ -2,9 +2,9 @@ package dev.simulated_team.simulated.content.items.plunger_launcher;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.zurrtum.create.client.content.equipment.zapper.ShootableGadgetRenderHandler;
-import com.zurrtum.create.foundation.item.render.CustomRenderedItemModel;
-import com.zurrtum.create.foundation.item.render.CustomRenderedItemModelRenderer;
-import com.zurrtum.create.foundation.item.render.PartialItemModelRenderer;
+import dev.aeronautics_port.internal.create.foundation.item.render.CustomRenderedItemModel;
+import dev.aeronautics_port.internal.create.foundation.item.render.CustomRenderedItemModelRenderer;
+import dev.aeronautics_port.internal.create.foundation.item.render.PartialItemModelRenderer;
 import com.zurrtum.create.infrastructure.particle.AirParticleData;
 import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
 import dev.simulated_team.simulated.client.render.FirstPersonItemFocus;

@@ -2,7 +2,7 @@ package dev.eriksonn.aeronautics.content.blocks.propeller.bearing.propeller_bear
 
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllSoundEvents;
-import com.zurrtum.create.AllTags;
+import dev.aeronautics_port.internal.create.AllTags;
 import dev.simulated_team.simulated.compat.create.IHaveGoggleInformation;
 import com.zurrtum.create.api.stress.BlockStressValues;
 import com.zurrtum.create.content.contraptions.AssemblyException;

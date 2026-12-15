@@ -36,6 +36,12 @@ if (providers.gradleProperty("releaseProfile").isPresent()) {
     productionMods = rootProject.fileTree('build/release/installed/mods') { include '*.jar' }
     configurations.productionRuntimeMods.dependencies.clear()
 }
+def extraProductionModsProp = providers.gradleProperty("extraProductionMods").orNull
+def extraProductionMods = extraProductionModsProp ? fileTree(extraProductionModsProp) { include '*.jar' } : files()
+def extrasFirst = providers.gradleProperty("extrasFirst").orNull == 'true'
+def combinedProductionMods = extrasFirst
+        ? files(extraProductionMods, productionMods)
+        : files(productionMods, extraProductionMods)
 def smokeTimeout = java.time.Duration.ofMinutes(5)
 def productionSmokeJvmArgs = [
         '-Daeronautics.productionSmokeTest=true',
@@ -68,7 +74,7 @@ tasks.register('runProductionServerSmoke', ServerProductionRunTask) {
     description = 'Starts a dedicated server with the packaged four-in-one JAR, then exits cleanly.'
     dependsOn(productionBundle)
     timeout = smokeTimeout
-    mods.setFrom(productionMods, configurations.productionRuntimeMods)
+    mods.setFrom(combinedProductionMods, configurations.productionRuntimeMods)
     runDir.set(layout.buildDirectory.dir('production-smoke/server'))
     jvmArgs.addAll(productionSmokeJvmArgs)
 
@@ -91,15 +97,24 @@ tasks.register('runProductionClientSmoke', ClientProductionRunTask) {
     description = 'Starts a client with the packaged four-in-one JAR, verifies a stable render loop, then exits.'
     dependsOn(productionBundle)
     timeout = smokeTimeout
-    mods.setFrom(productionMods, configurations.productionRuntimeMods)
+    mods.setFrom(combinedProductionMods, configurations.productionRuntimeMods)
     runDir.set(layout.buildDirectory.dir('production-smoke/client'))
     jvmArgs.addAll(productionSmokeJvmArgs)
-    doFirst { prepareProductionSmokeRun(delegate) }
+    doFirst {
+        prepareProductionSmokeRun(delegate)
+        def runDirectory = runDir.get().asFile
+        runDirectory.mkdirs()
+        def options = new File(runDirectory, 'options.txt')
+        if (!options.isFile()) {
+            options.setText('onboardAccessibility:false' + System.lineSeparator(), 'UTF-8')
+        }
+    }
     doLast {
         requireProductionSmokeMarker(delegate, 'AERONAUTICS_PRODUCTION_CLIENT_SMOKE_OK', [
                 '[Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key',
                 'Failed to fetch user properties',
                 'Failed to fetch Realms feature flags',
+                'Couldn\'t connect to realms',
                 'Error while loading the narrator'
         ])
     }
@@ -147,9 +162,34 @@ dependencies {
 
 test { useJUnitPlatform() }
 
+def propellerBridges = [
+        'dev/eriksonn/aeronautics/content/blocks/propeller/small/BasePropellerBlockEntity.class': [
+                [name: 'getLevel', desc: '()Lnet/minecraft/class_1937;', targetOwner: 'net/minecraft/class_2586', targetName: 'method_10997'],
+                [name: 'getBlockPos', desc: '()Lnet/minecraft/class_2338;', targetOwner: 'net/minecraft/class_2586', targetName: 'method_11016']
+        ],
+        'dev/eriksonn/aeronautics/content/blocks/propeller/bearing/propeller_bearing/PropellerBearingBlockEntity.class': [
+                [name: 'getLevel', desc: '()Lnet/minecraft/class_1937;', targetOwner: 'net/minecraft/class_2586', targetName: 'method_10997'],
+                [name: 'getBlockPos', desc: '()Lnet/minecraft/class_2338;', targetOwner: 'net/minecraft/class_2586', targetName: 'method_11016']
+        ]
+]
+tasks.named('remapJar') {
+    inputs.property('propellerBridges', propellerBridges)
+    doLast {
+        rootProject.ext.injectRemapBridges(archiveFile.get().asFile, propellerBridges)
+    }
+}
+
 // Remap only the test entrypoint. No test code or fixtures are injected into the shipped mod.
+def includeCollisionFixtures = extraProductionModsProp == null
 def probeClasses = tasks.register('probeClassesJar', Jar) {
-    from(sourceSets.gametest.output.classesDirs) { include 'dev/eriksonn/aeronautics/probe/**', 'com/tterrag/registrate/util/nullness/NonNullSupplier.class' }
+    inputs.property('includeCollisionFixtures', includeCollisionFixtures)
+    from(sourceSets.gametest.output.classesDirs) {
+        include 'dev/eriksonn/aeronautics/probe/**'
+        if (includeCollisionFixtures) {
+            include 'com/tterrag/registrate/util/nullness/NonNullSupplier.class',
+                    'com/zurrtum/create/foundation/data/CreateRegistrate.class'
+        }
+    }
     from('src/probe')
     archiveClassifier = 'probe-dev'
     destinationDirectory = layout.buildDirectory.dir('probe')
@@ -172,7 +212,7 @@ def worldId = UUID.randomUUID().toString()
         if (phase == 'Verify') dependsOn('runProductionReload')
         if (phase == 'Reload') dependsOn('runProductionSave')
         mustRunAfter('runProductionServerSmoke')
-        mods.setFrom(productionMods, probeJar, configurations.productionRuntimeMods)
+        mods.setFrom(combinedProductionMods, probeJar, configurations.productionRuntimeMods)
         runDir.set(layout.buildDirectory.dir('production-smoke/server'))
         jvmArgs.addAll(['-Xmx2G', "-Daeronautics.disposable=${worldId}".toString(),
                         "-Daeronautics.reload=${phase != 'Save'}".toString(),

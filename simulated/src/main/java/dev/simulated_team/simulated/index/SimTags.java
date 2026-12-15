@@ -1,8 +1,8 @@
 package dev.simulated_team.simulated.index;
 
 import com.zurrtum.create.AllItems;
-import com.zurrtum.create.AllTags;
-import com.zurrtum.create.foundation.data.TagGen;
+import dev.aeronautics_port.internal.create.AllTags;
+import dev.aeronautics_port.internal.create.foundation.data.TagGen;
 import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateTagsProvider;
 import dev.simulated_team.simulated.Simulated;

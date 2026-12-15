@@ -1,6 +1,14 @@
 package dev.eriksonn.aeronautics.probe;
 
+import com.zurrtum.create.AllBlocks;
+import com.zurrtum.create.content.kinetics.motor.CreativeMotorBlock;
+import com.zurrtum.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.zurrtum.create.content.redstone.link.RedstoneLinkBlock;
+import com.zurrtum.create.content.redstone.nixieTube.NixieTubeBlock;
+import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity;
+import dev.eriksonn.aeronautics.index.AeroBlocks;
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
@@ -8,6 +16,7 @@ import dev.simulated_team.simulated.util.SimAssemblyHelper;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +24,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.LevelResource;
+import org.joml.Vector3d;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
@@ -27,14 +38,34 @@ import java.util.UUID;
 /** Test-only mod in its own JAR. It never enters the distribution. */
 public final class PersistenceTest implements ModInitializer {
     private static final BlockPos START = new BlockPos(8, 130, 8);
+    private static final BlockPos ROTOR_START = new BlockPos(24, 130, 8);
     private int ticks;
     private UUID expected;
+    private UUID rotorId;
+    private double rotorStartY;
+    private boolean rotorVerified;
     private Path checkpoint;
     private boolean reload;
 
+    private static String probeFixture(String className) {
+        try {
+            Class<?> cls = Class.forName(className);
+            try {
+                return String.valueOf(cls.getMethod("fixture").invoke(null));
+            } catch (NoSuchMethodException e) {
+                return "external:" + cls.getProtectionDomain().getCodeSource().getLocation();
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Expected competing class on classpath: " + className, e);
+        }
+    }
+
     @Override public void onInitialize() {
-        var collision = com.tterrag.registrate.util.nullness.NonNullSupplier.fixture();
-        LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_COLLISION_FIXTURE {}", collision);
+        var collision = probeFixture("com.tterrag.registrate.util.nullness.NonNullSupplier");
+        var createCollision = probeFixture("com.zurrtum.create.foundation.data.CreateRegistrate");
+        LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_COLLISION_FIXTURE {} {}", collision, createCollision);
+        // Exercise Mixin application on Create redstone blocks (verifies Mixin 0.17 refmap fix).
+        require(NixieTubeBlock.class != null && RedstoneLinkBlock.class != null, "Missing Create redstone classes");
         if (System.getProperty("aeronautics.disposable") == null || System.getProperty("aeronautics.multiplayer") != null) return;
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             try {
@@ -66,7 +97,9 @@ public final class PersistenceTest implements ModInitializer {
             checkpoint = root.resolve("probe.uuid");
             reload = Boolean.getBoolean("aeronautics.reload");
             level.setChunkForced(0, 0, true);
+            level.setChunkForced(1, 0, true);
             level.getChunkAt(START);
+            level.getChunkAt(ROTOR_START);
             if (reload) expected = UUID.fromString(Files.readString(checkpoint));
         }
         if (!reload && ticks == 10) {
@@ -78,6 +111,30 @@ public final class PersistenceTest implements ModInitializer {
                     new BoundingBox3i(START, START.above()));
             expected = body.getUniqueId();
             Files.writeString(checkpoint, expected.toString());
+
+            // Also verify Aeronautics Create-motor + wooden propeller rotor lift in production.
+            level.setBlockAndUpdate(ROTOR_START, AllBlocks.CREATIVE_MOTOR.defaultBlockState()
+                    .setValue(CreativeMotorBlock.FACING, Direction.UP));
+            level.setBlockAndUpdate(ROTOR_START.above(), AeroBlocks.WOODEN_PROPELLER.getDefaultState()
+                    .setValue(BlockStateProperties.FACING, Direction.UP));
+            ((CreativeMotorBlockEntity)level.getBlockEntity(ROTOR_START)).generatedSpeed.setValue(-256);
+            var rotorBody = SubLevelAssemblyHelper.assembleBlocks(level, ROTOR_START,
+                    List.of(ROTOR_START, ROTOR_START.above()), new BoundingBox3i(ROTOR_START, ROTOR_START.above()));
+            rotorId = rotorBody.getUniqueId();
+            rotorStartY = rotorBody.logicalPose().position().y();
+        }
+        if (!reload && !rotorVerified && rotorId != null && ticks >= 26
+                && bodies.getSubLevel(rotorId) instanceof ServerSubLevel rotorBody) {
+            BlockPos hub = rotorBody.getPlot().getCenterBlock();
+            var rotor = (BasePropellerBlockEntity)level.getBlockEntity(hub.above());
+            double vy = RigidBodyHandle.of(rotorBody).getLinearVelocity(new Vector3d()).y;
+            double rise = rotorBody.logicalPose().position().y() - rotorStartY;
+            require(rotor != null && hub.equals(rotor.source) && rotor.isActive() && rotor.getScaledThrust() > 0
+                    && vy > 0 && rise > .05 && Double.isFinite(rise),
+                    "Production rotor lift failed dy=" + rise + " vy=" + vy);
+            LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_ROTOR_LIFT_OK {} dy={} vy={}", rotorId, rise, vy);
+            rotorBody.markRemoved();
+            rotorVerified = true;
         }
         if (Boolean.getBoolean("aeronautics.verify")) {
             if (ticks < 60) return;
@@ -86,12 +143,13 @@ public final class PersistenceTest implements ModInitializer {
             checkCargo(level, START.east(3));
             require(level.isEmptyBlock(START), "Original barrel reappeared");
             level.setChunkForced(0, 0, false);
+            level.setChunkForced(1, 0, false);
             LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_VERIFY_OK {}", expected);
             server.halt(false);
             return;
         }
         if (ticks > 200) throw new IllegalStateException("Body never reloaded: " + expected);
-        if (ticks < 20 || !(bodies.getSubLevel(expected) instanceof ServerSubLevel body)) return;
+        if (ticks < 28 || (!reload && !rotorVerified) || !(bodies.getSubLevel(expected) instanceof ServerSubLevel body)) return;
         BlockPos plot = body.getPlot().getCenterBlock();
         checkCargo(level, plot);
         require(level.isEmptyBlock(START), "Original inventory still present");
@@ -104,6 +162,7 @@ public final class PersistenceTest implements ModInitializer {
             checkCargo(level, destination);
             require(level.getBlockEntity(plot) == null, "Duplicate barrel on plot");
             level.setChunkForced(0, 0, false);
+            level.setChunkForced(1, 0, false);
         }
         LoggerFactory.getLogger("PersistenceTest").info("AERONAUTICS_{}_OK {} y={}",
                 reload ? "RELOAD" : "SAVE", expected, y);

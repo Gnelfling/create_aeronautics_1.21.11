@@ -2,7 +2,7 @@ package dev.simulated_team.simulated.content.entities.diagram;
 
 import com.zurrtum.create.api.schematic.requirement.SpecialEntityItemRequirement;
 import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
-import com.zurrtum.create.foundation.networking.ISyncPersistentData;
+import dev.aeronautics_port.internal.create.foundation.networking.ISyncPersistentData;
 import com.zurrtum.create.foundation.utility.IInteractionChecker;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.physics.force.ForceGroup;

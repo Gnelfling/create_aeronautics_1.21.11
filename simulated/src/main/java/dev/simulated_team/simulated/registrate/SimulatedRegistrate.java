@@ -2,7 +2,7 @@ package dev.simulated_team.simulated.registrate;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.zurrtum.create.foundation.data.CreateRegistrate;
+import dev.aeronautics_port.internal.create.foundation.data.CreateRegistrate;
 import dev.aeronautics_port.internal.registrate.builders.Builder;
 import dev.aeronautics_port.internal.registrate.util.entry.RegistryEntry;
 import dev.aeronautics_port.internal.registrate.util.nullness.NonNullFunction;

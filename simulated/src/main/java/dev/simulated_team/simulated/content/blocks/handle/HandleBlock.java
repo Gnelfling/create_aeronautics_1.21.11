@@ -3,7 +3,7 @@ package dev.simulated_team.simulated.content.blocks.handle;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.zurrtum.create.AllItems;
-import com.zurrtum.create.AllTags;
+import dev.aeronautics_port.internal.create.AllTags;
 import com.zurrtum.create.api.contraption.BlockMovementChecks;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.IBE;

@@ -1,6 +1,6 @@
 package dev.ryanhcode.offroad.data;
 
-import com.zurrtum.create.foundation.data.TagGen;
+import dev.aeronautics_port.internal.create.foundation.data.TagGen;
 import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateTagsProvider;
 import dev.ryanhcode.offroad.Offroad;

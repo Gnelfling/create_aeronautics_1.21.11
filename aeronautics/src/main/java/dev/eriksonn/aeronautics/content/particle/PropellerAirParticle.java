@@ -1,6 +1,6 @@
 package dev.eriksonn.aeronautics.content.particle;
 
-import com.zurrtum.create.AllTags;
+import dev.aeronautics_port.internal.create.AllTags;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.LevelRenderer;

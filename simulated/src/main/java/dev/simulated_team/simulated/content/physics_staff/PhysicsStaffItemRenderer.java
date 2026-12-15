@@ -2,9 +2,9 @@ package dev.simulated_team.simulated.content.physics_staff;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.zurrtum.create.foundation.item.render.CustomRenderedItemModel;
-import com.zurrtum.create.foundation.item.render.CustomRenderedItemModelRenderer;
-import com.zurrtum.create.foundation.item.render.PartialItemModelRenderer;
+import dev.aeronautics_port.internal.create.foundation.item.render.CustomRenderedItemModel;
+import dev.aeronautics_port.internal.create.foundation.item.render.CustomRenderedItemModelRenderer;
+import dev.aeronautics_port.internal.create.foundation.item.render.PartialItemModelRenderer;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.simulated_team.simulated.SimulatedClient;

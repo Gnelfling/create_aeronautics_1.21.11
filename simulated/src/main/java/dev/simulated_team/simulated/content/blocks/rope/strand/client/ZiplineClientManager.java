@@ -1,6 +1,6 @@
 package dev.simulated_team.simulated.content.blocks.rope.strand.client;
 
-import com.zurrtum.create.AllTags;
+import dev.aeronautics_port.internal.create.AllTags;
 import com.zurrtum.create.client.foundation.utility.RaycastHelper;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.math.OrientedBoundingBox3d;

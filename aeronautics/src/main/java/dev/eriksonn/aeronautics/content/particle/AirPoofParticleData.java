@@ -1,7 +1,7 @@
 package dev.eriksonn.aeronautics.content.particle;
 
 import com.mojang.serialization.MapCodec;
-import com.zurrtum.create.foundation.particle.ICustomParticleDataWithSprite;
+import dev.aeronautics_port.internal.create.foundation.particle.ICustomParticleDataWithSprite;
 import dev.eriksonn.aeronautics.index.AeroParticleTypes;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;

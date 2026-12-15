@@ -2,15 +2,15 @@ package dev.simulated_team.simulated.index;
 
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
-import com.zurrtum.create.AllTags;
+import dev.aeronautics_port.internal.create.AllTags;
 import com.zurrtum.create.Create;
 import com.zurrtum.create.api.stress.BlockStressValues;
-import com.zurrtum.create.foundation.block.DyedBlockList;
-import com.zurrtum.create.foundation.block.ItemUseOverrides;
-import com.zurrtum.create.foundation.data.AssetLookup;
-import com.zurrtum.create.foundation.data.BlockStateGen;
+import dev.aeronautics_port.internal.create.foundation.block.DyedBlockList;
+import dev.aeronautics_port.internal.create.foundation.block.ItemUseOverrides;
+import dev.aeronautics_port.internal.create.foundation.data.AssetLookup;
+import dev.aeronautics_port.internal.create.foundation.data.BlockStateGen;
 import dev.aeronautics_port.internal.registrate.Registrate;
-import com.zurrtum.create.foundation.data.SharedProperties;
+import dev.aeronautics_port.internal.create.foundation.data.SharedProperties;
 import dev.aeronautics_port.internal.registrate.builders.BlockBuilder;
 import dev.aeronautics_port.internal.registrate.builders.ItemBuilder;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateRecipeProvider;
@@ -90,8 +90,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.Nullable;
 
-import static com.zurrtum.create.foundation.data.ModelGen.customItemModel;
-import static com.zurrtum.create.foundation.data.TagGen.*;
+import static dev.aeronautics_port.internal.create.foundation.data.ModelGen.customItemModel;
+import static dev.aeronautics_port.internal.create.foundation.data.TagGen.*;
 
 @SuppressWarnings("removal")
 public class SimBlocks {

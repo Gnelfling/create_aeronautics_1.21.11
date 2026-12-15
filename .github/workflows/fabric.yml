@@ -48,7 +48,8 @@ jobs:
           java -jar build/release/Install.jar --server-only
           ./gradlew --console=plain -PvanillaClientGameTest=true -PreleaseProfile :aeronautics:runProductionServerSmoke :aeronautics:runProductionVerify 2>&1 | tee server.log
           grep -F AERONAUTICS_VERIFY_OK server.log
-          grep -F 'AERONAUTICS_COLLISION_FIXTURE missing-lazy' server.log
+          grep -F AERONAUTICS_ROTOR_LIFT_OK server.log
+          grep -F 'AERONAUTICS_COLLISION_FIXTURE missing-lazy conflicting-create-registrate' server.log
           ./gradlew --console=plain -PvanillaClientGameTest=true -PsplitBundle :aeronautics:runProductionServerSmoke 2>&1 | tee split.log
           grep -F AERONAUTICS_PRODUCTION_SERVER_SMOKE_OK split.log
       - name: Preserve logs

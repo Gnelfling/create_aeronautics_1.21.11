@@ -1,7 +1,7 @@
 package dev.eriksonn.aeronautics.data;
 
 import com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock;
-import com.zurrtum.create.foundation.data.BlockStateGen;
+import dev.aeronautics_port.internal.create.foundation.data.BlockStateGen;
 import dev.aeronautics_port.internal.registrate.providers.DataGenContext;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateBlockstateProvider;
 import net.minecraft.world.level.block.Block;

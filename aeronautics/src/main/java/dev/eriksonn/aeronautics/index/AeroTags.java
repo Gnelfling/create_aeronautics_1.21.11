@@ -1,8 +1,8 @@
 package dev.eriksonn.aeronautics.index;
 
 import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllTags;
-import com.zurrtum.create.foundation.data.TagGen;
+import dev.aeronautics_port.internal.create.AllTags;
+import dev.aeronautics_port.internal.create.foundation.data.TagGen;
 import dev.aeronautics_port.internal.registrate.providers.ProviderType;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateItemTagsProvider;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateTagsProvider;

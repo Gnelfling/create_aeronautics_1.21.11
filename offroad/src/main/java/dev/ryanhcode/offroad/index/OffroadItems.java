@@ -2,7 +2,7 @@ package dev.ryanhcode.offroad.index;
 
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
-import com.zurrtum.create.foundation.data.AssetLookup;
+import dev.aeronautics_port.internal.create.foundation.data.AssetLookup;
 import dev.simulated_team.simulated.registrate.SimulatedRegistrate;
 import dev.aeronautics_port.internal.registrate.providers.RegistrateRecipeProvider;
 import dev.ryanhcode.offroad.Offroad;

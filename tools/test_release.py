@@ -30,6 +30,10 @@ class ReleaseTest(unittest.TestCase):
     def test_legacy_reference_rejected(self):
         with self.assertRaises(ValueError):
             validate(pack(self.files | {"old.class": b"com/tterrag/registrate/util/nullness/NonNullSupplier"}))
+        with self.assertRaises(ValueError):
+            validate(pack(self.files | {"old_create.class": b"com/zurrtum/create/foundation/data/CreateRegistrate"}))
+        with self.assertRaises(ValueError):
+            validate(pack(self.files | {"aeronautics.refmap.json": b'{"mappings":{"x":{"a":"b{,1}:I"}}}'}))
 
     def test_nested_assets_rejected(self):
         key = "META-INF/jars/offroad.jar"

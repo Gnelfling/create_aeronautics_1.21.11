@@ -2,7 +2,7 @@ package dev.simulated_team.simulated.content.items.plunger_launcher;
 
 import com.zurrtum.create.content.equipment.armor.BacktankUtil;
 import com.zurrtum.create.content.equipment.zapper.ShootableGadgetItemMethods;
-import com.zurrtum.create.foundation.item.CustomArmPoseItem;
+import dev.aeronautics_port.internal.create.foundation.item.CustomArmPoseItem;
 import dev.ryanhcode.sable.Sable;
 import dev.simulated_team.simulated.SimulatedClient;
 import dev.simulated_team.simulated.content.entities.launched_plunger.LaunchedPlungerEntity;
