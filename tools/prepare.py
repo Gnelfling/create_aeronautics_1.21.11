@@ -79,7 +79,8 @@ def main():
     if not args.source and not source.exists():
         subprocess.run(["git", "init", "--bare", str(source)], check=True)
     if not args.source and subprocess.call(["git", "-C", str(source), "cat-file", "-e", BASE], stderr=subprocess.DEVNULL):
-        subprocess.run(["git", "-C", str(source), "fetch", "--depth=1", UPSTREAM, BASE], check=True)
+        subprocess.run(["git", "-C", str(source), "fetch", "--depth=1", UPSTREAM,
+                        BASE + ":refs/tags/pinned-1.21.11"], check=True)
     materialize(source, INPUTS)
     if args.assets_from:
         materialize(args.assets_from, ASSETS)

@@ -61,6 +61,7 @@ def audit(jar, mod="aeronautics"):
         meta = json.loads(archive.read("fabric.mod.json"))
         check(meta["id"] == mod and meta["version"] == VERSION, mod)
         check(meta["depends"]["minecraft"] == "1.21.11", mod)
+        check(meta["depends"].get(mod + "_local") == VERSION, "Local input must be required")
         check(archive.read("LICENSE.md") == (ROOT / "LICENSE.md").read_bytes(), "Missing notice")
         for side in ("client", "main"):
             for entry in meta["entrypoints"][side]:
@@ -78,7 +79,6 @@ def audit(jar, mod="aeronautics"):
                 check(publishable(mod, path), "Unapproved entry " + path)
         if mod == "aeronautics":
             check({p["file"] for p in meta["jars"]} == {f"META-INF/jars/{m}.jar" for m in CHILDREN}, "Bundle")
-            check(meta["depends"]["aeronautics_local"] == VERSION, "Local input must be required")
             check(all(f"META-INF/jars/{m}.jar" in paths for m in CHILDREN), "Missing module")
         print("Checked", mod, sum(p.endswith(".class") for p in paths), "classes")
 

@@ -33,6 +33,7 @@ jobs:
           set -o pipefail
           ./gradlew --console=plain -PvanillaClientGameTest=true clean build build4In1Jar testRapier 2>&1 | tee build.log
           python tools/distribution.py
+          python tools/test_distribution.py
       - name: Run server GameTests
         run: |
           set -o pipefail
